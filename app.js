@@ -18,11 +18,7 @@ if (!userId) {
   userId = "user_" + Math.random().toString(36).slice(2, 10);
   localStorage.setItem("ai_kb_user_id", userId);
 }
-let testerName = localStorage.getItem("ai_kb_tester_name");
-if (!testerName) {
-  testerName = "Tester-" + Math.floor(1000 + Math.random() * 9000);
-  localStorage.setItem("ai_kb_tester_name", testerName);
-}
+let testerName = "Tester-" + Math.floor(1000 + Math.random() * 9000);
 const sessionId = "sess_" + Date.now();
 
 let profile = {
