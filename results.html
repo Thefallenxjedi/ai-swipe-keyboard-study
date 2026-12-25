@@ -58,9 +58,131 @@
         </tbody>
       </table>
     </div>
+
+    <div class="card">
+      <div class="label">Swipe Trail Visualizer</div>
+      <div class="row" style="margin-bottom: 10px;">
+        <select id="swipeSelect" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: var(--bg); color: var(--text);">
+          <option value="">Load data to inspect swipe trails...</option>
+        </select>
+        <button id="downloadPngBtn" type="button">Download PNG</button>
+      </div>
+      <canvas id="vizCanvas" width="760" height="320" style="width: 100%; height: auto; background: #ffffff; border-radius: 8px;"></canvas>
+    </div>
   </div>
 
   <script>
+    let allEntries = [];
+
+    function renderSwipeSelect(sessions) {
+      allEntries = [];
+      const sel = document.getElementById("swipeSelect");
+      sel.innerHTML = "";
+      sessions.forEach((s) => {
+        (s.results || []).forEach((r) => {
+          if (r.swipePath && r.swipePath.length > 1) {
+            allEntries.push(r);
+            const opt = document.createElement("option");
+            opt.value = allEntries.length - 1;
+            const status = r.correctTop1 ? "Top-1 ✓" : r.correctTop3 ? "Top-3 ✓" : "Miss ✗";
+            opt.textContent = `${r.testerName || s.profile?.testerName || "Tester"} — "${r.targetWord}" (${status})`;
+            sel.appendChild(opt);
+          }
+        });
+      });
+      if (allEntries.length > 0) {
+        drawSwipeViz(allEntries[0]);
+      }
+    }
+
+    function drawSwipeViz(entry) {
+      const canvas = document.getElementById("vizCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+
+      // Title
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 16px -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      const top3Text = (entry.top3 || []).join(", ");
+      ctx.fillText(`Target: '${entry.targetWord}'   |   Top-3: [${top3Text}]`, W / 2, 28);
+
+      // Draw QWERTY keys
+      const rows = [
+        ["Q","W","E","R","T","Y","U","I","O","P"],
+        ["A","S","D","F","G","H","J","K","L"],
+        ["Z","X","C","V","B","N","M"]
+      ];
+      const padX = 40;
+      const startY = 75;
+      const rowH = 72;
+      const colW = (W - padX * 2) / 10;
+
+      rows.forEach((row, rIdx) => {
+        const offsetX = (10 - row.length) * (colW / 2);
+        row.forEach((ch, cIdx) => {
+          const cx = padX + offsetX + colW * (cIdx + 0.5);
+          const cy = startY + rIdx * rowH;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+          ctx.fillStyle = "#f1f5f9";
+          ctx.fill();
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.fillStyle = "#1e293b";
+          ctx.font = "bold 14px -apple-system, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(ch, cx, cy);
+        });
+      });
+
+      // Draw swipe trail scaled to canvas
+      const kbW = entry.keyboardWidth || W;
+      const kbH = entry.keyboardHeight || H;
+      const pts = entry.swipePath.map((p) => ({
+        x: (p.x / kbW) * W,
+        y: 45 + (p.y / kbH) * (H - 55)
+      }));
+
+      if (pts.length >= 2) {
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.stroke();
+        ctx.restore();
+
+        pts.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = "#0284c7";
+          ctx.fill();
+        });
+      }
+    }
+
+    document.getElementById("swipeSelect").addEventListener("change", (e) => {
+      const idx = Number(e.target.value);
+      if (allEntries[idx]) drawSwipeViz(allEntries[idx]);
+    });
+
+    document.getElementById("downloadPngBtn").addEventListener("click", () => {
+      const canvas = document.getElementById("vizCanvas");
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = `swipe-trail-${Date.now()}.png`;
+      a.click();
+    });
+
     function renderSessions(sessions) {
       const tbody = document.getElementById("tableBody");
       if (!sessions.length) {
@@ -99,6 +221,7 @@
       document.getElementById("mTop1").textContent = totalWords ? `${totalTop1}/${totalWords} (${Math.round((totalTop1 / totalWords) * 100)}%)` : "0%";
       document.getElementById("mTop3").textContent = totalWords ? `${totalTop3}/${totalWords} (${Math.round((totalTop3 / totalWords) * 100)}%)` : "0%";
       document.getElementById("mAvg").textContent = totalWords ? `${(totalMs / totalWords / 1000).toFixed(1)}s` : "0s";
+      renderSwipeSelect(sessions);
     }
 
     document.getElementById("fileInput").addEventListener("change", async (e) => {
