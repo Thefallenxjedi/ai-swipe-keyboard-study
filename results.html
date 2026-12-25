@@ -205,6 +205,7 @@
         const t1 = scored.filter((r) => r.correctTop1).length;
         const t3 = scored.filter((r) => r.correctTop3).length;
         const ms = scored.reduce((a, r) => a + (r.timeMs || 0), 0);
+        if (t1 === 0 && t3 === 0 && ms === 0) return;
 
         totalWords += n;
         totalTop1 += t1;
