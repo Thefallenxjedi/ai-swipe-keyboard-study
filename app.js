@@ -208,10 +208,8 @@ function handleActionKey(key) {
     buildKeyboard();
   } else if (key === "BACK") {
     typed = typed.slice(0, -1);
-    typedContentEl.textContent = typed;
   } else if (key === "SPACE") {
     typed += " ";
-    typedContentEl.textContent = typed;
   } else if (key === "NEXT") {
     submitCurrentWord();
   }
