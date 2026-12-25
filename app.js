@@ -195,11 +195,9 @@ keyboardEl.addEventListener("pointerup", async (e) => {
 
   // Taps are disabled: require a continuous swipe
   if (swipePath.length <= 3) {
-    typedContentEl.textContent = "Please swipe continuously across the keys";
     return;
   }
 
-  typedContentEl.textContent = "Swiped ✓";
   await requestPrediction();
   await submitCurrentWord();
 });
@@ -301,18 +299,8 @@ function loadCurrentItem() {
   swipePath = [];
   currentTop3 = [];
   wordStartTime = null;
-  typedContentEl.textContent = "";
   targetEl.textContent = item.text;
-  if (item.isPractice) {
-    const practiceTotal = testQueue.filter((q) => q.isPractice).length;
-    const practiceNum = currentIdx + 1;
-    phaseLabel.textContent = `Practice ${practiceNum} of ${practiceTotal} (Not Scored)`;
-  } else {
-    const practiceTotal = testQueue.filter((q) => q.isPractice).length;
-    const scoredTotal = testQueue.length - practiceTotal;
-    const scoredNum = currentIdx - practiceTotal + 1;
-    phaseLabel.textContent = `Word ${scoredNum} of ${scoredTotal}`;
-  }
+  phaseLabel.textContent = `Word-${currentIdx + 1}`;
   progressBadge.textContent = `${currentIdx + 1} / ${testQueue.length}`;
 }
 
