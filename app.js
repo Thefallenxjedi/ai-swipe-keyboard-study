@@ -309,17 +309,6 @@ function showEndScreen() {
   endScreen.classList.remove("hidden");
   progressBadge.textContent = "Done";
   document.getElementById("endTesterName").textContent = profile.testerName;
-
-  const scored = results.filter((r) => !r.isPractice);
-  const total = scored.length || 1;
-  const top1 = Math.round((scored.filter((r) => r.correctTop1).length / total) * 100);
-  const top3 = Math.round((scored.filter((r) => r.correctTop3).length / total) * 100);
-  const avgSec = (scored.reduce((acc, r) => acc + r.timeMs, 0) / total / 1000).toFixed(1);
-
-  document.getElementById("scoreTop1").textContent = `${top1}%`;
-  document.getElementById("scoreTop3").textContent = `${top3}%`;
-  document.getElementById("scoreAvgTime").textContent = `${avgSec}s`;
-  document.getElementById("scoreTotal").textContent = `${scored.length}`;
 }
 
 document.getElementById("startTestBtn").addEventListener("click", async () => {
