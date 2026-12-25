@@ -107,13 +107,26 @@
       renderSessions(sessions);
     });
 
-    document.getElementById("fetchBtn").addEventListener("click", async () => {
-      const url = document.getElementById("serverUrl").value.trim();
+    const DEFAULT_RESULTS_URL = "https://celebrity-plays-parameters-conducting.trycloudflare.com/results";
+    document.getElementById("serverUrl").value = DEFAULT_RESULTS_URL;
+
+    async function loadFromServer(url) {
       if (!url) return;
-      const res = await fetch(url);
-      const data = await res.json();
-      renderSessions(Array.isArray(data) ? data : data.sessions || []);
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        renderSessions(Array.isArray(data) ? data : data.sessions || []);
+      } catch {
+        // Server might not expose GET /results yet
+      }
+    }
+
+    document.getElementById("fetchBtn").addEventListener("click", () => {
+      loadFromServer(document.getElementById("serverUrl").value.trim());
     });
+
+    loadFromServer(DEFAULT_RESULTS_URL);
   </script>
 </body>
 </html>
