@@ -88,16 +88,16 @@
         tr.innerHTML = `
           <td>${s.profile?.testerName || "Unknown"}</td>
           <td>${n}</td>
-          <td>${Math.round((t1 / n) * 100)}%</td>
-          <td>${Math.round((t3 / n) * 100)}%</td>
+          <td>${t1}/${n} (${Math.round((t1 / n) * 100)}%)</td>
+          <td>${t3}/${n} (${Math.round((t3 / n) * 100)}%)</td>
           <td>${(ms / n / 1000).toFixed(1)}s</td>
         `;
         tbody.appendChild(tr);
       });
 
       document.getElementById("mTesters").textContent = sessions.length;
-      document.getElementById("mTop1").textContent = totalWords ? `${Math.round((totalTop1 / totalWords) * 100)}%` : "0%";
-      document.getElementById("mTop3").textContent = totalWords ? `${Math.round((totalTop3 / totalWords) * 100)}%` : "0%";
+      document.getElementById("mTop1").textContent = totalWords ? `${totalTop1}/${totalWords} (${Math.round((totalTop1 / totalWords) * 100)}%)` : "0%";
+      document.getElementById("mTop3").textContent = totalWords ? `${totalTop3}/${totalWords} (${Math.round((totalTop3 / totalWords) * 100)}%)` : "0%";
       document.getElementById("mAvg").textContent = totalWords ? `${(totalMs / totalWords / 1000).toFixed(1)}s` : "0s";
     }
 
