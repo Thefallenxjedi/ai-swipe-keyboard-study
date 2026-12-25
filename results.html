@@ -232,6 +232,7 @@
     document.getElementById("fileInput").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files);
       const sessions = await Promise.all(files.map(async (f) => JSON.parse(await f.text())));
+      localStorage.setItem("ai_kb_saved_sessions", JSON.stringify(sessions));
       renderSessions(sessions);
     });
 
@@ -244,7 +245,11 @@
         const res = await fetch(url);
         if (!res.ok) return;
         const data = await res.json();
-        renderSessions(Array.isArray(data) ? data : data.sessions || []);
+        const sessions = Array.isArray(data) ? data : data.sessions || [];
+        if (sessions.length) {
+          localStorage.setItem("ai_kb_saved_sessions", JSON.stringify(sessions));
+          renderSessions(sessions);
+        }
       } catch {
         // Server might not expose GET /results yet
       }
@@ -255,6 +260,10 @@
     });
 
     drawSwipeViz(null);
+    const cached = localStorage.getItem("ai_kb_saved_sessions");
+    if (cached) {
+      try { renderSessions(JSON.parse(cached)); } catch {}
+    }
     loadFromServer(DEFAULT_RESULTS_URL);
   </script>
 </body>
