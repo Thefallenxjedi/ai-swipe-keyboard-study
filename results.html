@@ -107,8 +107,12 @@
       ctx.fillStyle = "#0f172a";
       ctx.font = "bold 16px -apple-system, sans-serif";
       ctx.textAlign = "center";
-      const top3Text = (entry.top3 || []).join(", ");
-      ctx.fillText(`Target: '${entry.targetWord}'   |   Top-3: [${top3Text}]`, W / 2, 28);
+      if (entry) {
+        const top3Text = (entry.top3 || []).join(", ");
+        ctx.fillText(`Target: '${entry.targetWord}'   |   Top-3: [${top3Text}]`, W / 2, 28);
+      } else {
+        ctx.fillText("Load data to view swipe trails", W / 2, 28);
+      }
 
       // Draw QWERTY keys
       const rows = [
@@ -143,6 +147,7 @@
       });
 
       // Draw swipe trail scaled to canvas
+      if (!entry || !entry.swipePath) return;
       const kbW = entry.keyboardWidth || W;
       const kbH = entry.keyboardHeight || H;
       const pts = entry.swipePath.map((p) => ({
@@ -249,6 +254,7 @@
       loadFromServer(document.getElementById("serverUrl").value.trim());
     });
 
+    drawSwipeViz(null);
     loadFromServer(DEFAULT_RESULTS_URL);
   </script>
 </body>
