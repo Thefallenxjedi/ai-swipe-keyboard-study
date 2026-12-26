@@ -1,0 +1,4 @@
+# Session IDs that must never be kept in data/sessions/.
+# These were agent test runs, not real tester sessions.
+sess_1798259331070
+sess_1798259419593
