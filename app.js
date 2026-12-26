@@ -366,14 +366,17 @@ async function showEndScreen() {
   const n = results.length;
   const wordLabel = n === 1 ? "word" : "words";
   if (summaryEl) {
-    summaryEl.textContent = `${n} ${wordLabel} saved. They will be scored later.`;
+    summaryEl.textContent = `Saving ${n} ${wordLabel}…`;
   }
 
   await Promise.all(pendingLogs);
   persistLocalSession();
 
-  if (summaryEl && failedLogCount > 0) {
+  if (!summaryEl) return;
+  if (failedLogCount > 0) {
     summaryEl.textContent = `${n} ${wordLabel} saved on this device. Some could not be uploaded — please download your data and tell the organizer.`;
+  } else {
+    summaryEl.textContent = `${n} ${wordLabel} saved. They will be scored later.`;
   }
 }
 
