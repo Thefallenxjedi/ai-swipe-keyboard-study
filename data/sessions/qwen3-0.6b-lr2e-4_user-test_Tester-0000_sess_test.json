@@ -1,0 +1,50 @@
+{
+  "profile": {
+    "testerName": "Tester-0000",
+    "userId": "user_test",
+    "sessionId": "sess_test",
+    "model": "qwen3-0.6b-lr2e-4",
+    "mode": "live",
+    "rawDatasetId": "user-test_Tester-0000",
+    "datasetId": "qwen3-0.6b-lr2e-4_user-test_Tester-0000"
+  },
+  "results": [
+    {
+      "testerName": "Tester-0000",
+      "userId": "user_test",
+      "sessionId": "sess_test",
+      "targetWord": "hello",
+      "isPractice": true,
+      "typed": "",
+      "top3": [],
+      "correctTop1": false,
+      "correctTop3": false,
+      "timeMs": 0,
+      "swipePath": [],
+      "keyboardWidth": 360,
+      "keyboardHeight": 220,
+      "server_time": 1798257646.0110395
+    }
+  ],
+  "score": {
+    "testWords": 0,
+    "top1Correct": 0,
+    "top3Correct": 0,
+    "avgTimeMs": null,
+    "scored": true,
+    "status": "live"
+  },
+  "modelScores": {
+    "qwen3-0.6b-lr2e-4": {
+      "model": "qwen3-0.6b-lr2e-4",
+      "datasetId": "qwen3-0.6b-lr2e-4_user-test_Tester-0000",
+      "scoredAt": 1798259969.9713178,
+      "testWords": 0,
+      "top1Correct": 0,
+      "top3Correct": 0,
+      "top1Percent": null,
+      "top3Percent": null
+    }
+  },
+  "scored": true
+}
