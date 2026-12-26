@@ -1,0 +1,55 @@
+name: Backup study data
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: study-data-backup
+  cancel-in-progress: false
+
+env:
+  EXPORT_URL: https://dollar-stiffness-droop.ngrok-free.dev/export?ids=all
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download export and update data/
+        id: backup
+        run: bash .github/scripts/backup-study-data.sh
+
+      - name: Commit and push if data changed
+        run: |
+          set -euo pipefail
+          if [[ ! -d data ]]; then
+            echo "No data/ directory; nothing to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+
+          # Keep the previous README timestamp when session files did not change.
+          if git diff --cached --quiet -- data/sessions; then
+            git restore --staged --worktree -- data/README.md 2>/dev/null || true
+          fi
+
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+
+          git commit -m "data backup $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push origin HEAD:main
