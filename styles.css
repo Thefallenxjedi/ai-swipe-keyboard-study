@@ -71,6 +71,28 @@ html, body {
   color: var(--muted);
 }
 
+.llm-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid #475569;
+  white-space: nowrap;
+}
+
+.llm-status.live {
+  color: #bbf7d0;
+  background: #14532d;
+  border-color: #166534;
+}
+
+.llm-status.down {
+  color: #fecaca;
+  background: #7f1d1d;
+  border-color: #991b1b;
+}
+
 .icon-btn {
   background: transparent;
   border: none;

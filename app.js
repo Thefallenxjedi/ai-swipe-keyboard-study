@@ -58,14 +58,19 @@ async function loadModelName() {
     const res = await fetch(`${BACKEND_BASE}/health`, {
       headers: { "ngrok-skip-browser-warning": "true" }
     });
-    if (!res.ok) return;
+    if (!res.ok) {
+      setLlmStatus(false);
+      return;
+    }
     const data = await res.json();
     if (data && data.model) {
       modelName = data.model;
       refreshProfileIdentity();
     }
+    const live = llmIsLive(data);
+    setLlmStatus(live, live ? modelSlug(data.model || modelName) : "");
   } catch {
-    // Keep the fallback model name if health is unreachable
+    setLlmStatus(false);
   }
 }
 
@@ -108,9 +113,23 @@ const keyboardEl = document.getElementById("keyboard");
 const swipeCanvas = document.getElementById("swipeCanvas");
 const ctx = swipeCanvas.getContext("2d");
 const serverErrorBanner = document.getElementById("serverErrorBanner");
+const llmStatusEl = document.getElementById("llmStatus");
 
 function showServerError() {
   if (serverErrorBanner) serverErrorBanner.classList.remove("hidden");
+}
+
+function setLlmStatus(live, detail) {
+  if (!llmStatusEl) return;
+  llmStatusEl.classList.toggle("live", live);
+  llmStatusEl.classList.toggle("down", !live);
+  llmStatusEl.textContent = live ? `LLM live${detail ? " · " + detail : ""}` : "LLM not live";
+}
+
+function llmIsLive(health) {
+  if (!health || health.ok === false) return false;
+  const mode = String(health.mode || "").toLowerCase();
+  return mode.includes("model");
 }
 
 testerBadge.textContent = testerName;
@@ -404,5 +423,6 @@ document.getElementById("downloadJsonBtn").addEventListener("click", () => {
 });
 
 loadModelName();
+setInterval(loadModelName, 5000);
 
 window.addEventListener("resize", resizeCanvas);
