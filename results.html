@@ -36,10 +36,11 @@
 
     <div class="score-grid" style="grid-template-columns: repeat(4, 1fr); margin: 0;">
       <div class="score-box"><div class="score-val" id="mTesters">0</div><div class="score-lbl">Testers</div></div>
-      <div class="score-box"><div class="score-val" id="mTop1">0%</div><div class="score-lbl">Top-1 Accuracy</div></div>
-      <div class="score-box"><div class="score-val" id="mTop3">0%</div><div class="score-lbl">Top-3 Accuracy</div></div>
+      <div class="score-box"><div class="score-val" id="mWords">0</div><div class="score-lbl">Words Saved</div></div>
       <div class="score-box"><div class="score-val" id="mAvg">0s</div><div class="score-lbl">Avg Time / Word</div></div>
+      <div class="score-box"><div class="score-val" id="mStatus">Later</div><div class="score-lbl">Scoring</div></div>
     </div>
+    <p class="muted" style="margin: 0;">Collected swipes are saved here and scored later. This page does not show a live model score.</p>
 
     <div class="card">
       <div class="label">Per-Tester Breakdown</div>
@@ -48,15 +49,13 @@
           <tr>
             <th>Record</th>
             <th>Tester</th>
-            <th>Model</th>
             <th>Words</th>
-            <th>Top-1</th>
-            <th>Top-3</th>
             <th>Avg Time</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody id="tableBody">
-          <tr><td colspan="7" style="color: var(--muted);">No data loaded yet.</td></tr>
+          <tr><td colspan="5" style="color: var(--muted);">No data loaded yet.</td></tr>
         </tbody>
       </table>
     </div>
@@ -86,8 +85,7 @@
             allEntries.push(r);
             const opt = document.createElement("option");
             opt.value = allEntries.length - 1;
-            const status = r.correctTop1 ? "Top-1 ✓" : r.correctTop3 ? "Top-3 ✓" : "Miss ✗";
-            opt.textContent = `${r.testerName || s.profile?.testerName || "Tester"} — "${r.targetWord}" (${status})`;
+            opt.textContent = `${r.testerName || s.profile?.testerName || "Tester"} — "${r.targetWord}"`;
             sel.appendChild(opt);
           }
         });
@@ -110,8 +108,7 @@
       ctx.font = "bold 16px -apple-system, sans-serif";
       ctx.textAlign = "center";
       if (entry) {
-        const top3Text = (entry.top3 || []).join(", ");
-        ctx.fillText(`Target: '${entry.targetWord}'   |   Top-3: [${top3Text}]`, W / 2, 28);
+        ctx.fillText(`Target: '${entry.targetWord}'`, W / 2, 28);
       } else {
         ctx.fillText("Load data to view swipe trails", W / 2, 28);
       }
@@ -190,49 +187,58 @@
       a.click();
     });
 
+    function collectRecordId(session, rows) {
+      if (session?.profile?.recordId) return session.profile.recordId;
+      const fromRow = (rows || []).find((r) => r.recordId)?.recordId;
+      if (fromRow) return fromRow;
+      const userId = session?.profile?.userId || "";
+      const testerName = session?.profile?.testerName || "";
+      if (userId && testerName) return `${String(userId).replace(/_/g, "-")}_${testerName}`;
+      return "—";
+    }
+
     function renderSessions(sessions) {
       const tbody = document.getElementById("tableBody");
       if (!sessions.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="color: var(--muted);">No data loaded yet.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="color: var(--muted);">No data loaded yet.</td></tr>';
         return;
       }
 
-      let totalWords = 0, totalTop1 = 0, totalTop3 = 0, totalMs = 0;
+      let totalWords = 0, totalMs = 0, shown = 0;
       tbody.innerHTML = "";
 
       sessions.forEach((s) => {
-        const scored = (s.results || []).filter((r) => !r.isPractice);
-        const n = scored.length;
+        const rows = s.results || [];
+        const scored = rows.filter((r) => !r.isPractice);
+        const n = scored.length || rows.length;
         if (!n) return;
-        const t1 = scored.filter((r) => r.correctTop1).length;
-        const t3 = scored.filter((r) => r.correctTop3).length;
-        const ms = scored.reduce((a, r) => a + (r.timeMs || 0), 0);
-        if (t1 === 0 && t3 === 0 && ms === 0) return;
+        const timed = (scored.length ? scored : rows);
+        const ms = timed.reduce((a, r) => a + (r.timeMs || 0), 0);
 
         totalWords += n;
-        totalTop1 += t1;
-        totalTop3 += t3;
         totalMs += ms;
+        shown += 1;
 
-        const model = s.profile?.modelName || scored.find((r) => r.modelName)?.modelName || "—";
-        const recordId = s.profile?.recordId || scored.find((r) => r.recordId)?.recordId || "—";
+        const recordId = collectRecordId(s, rows);
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>${recordId}</td>
           <td>${s.profile?.testerName || "Unknown"}</td>
-          <td>${model}</td>
           <td>${n}</td>
-          <td>${t1}/${n} (${Math.round((t1 / n) * 100)}%)</td>
-          <td>${t3}/${n} (${Math.round((t3 / n) * 100)}%)</td>
           <td>${(ms / n / 1000).toFixed(1)}s</td>
+          <td>Saved, score later</td>
         `;
         tbody.appendChild(tr);
       });
 
-      document.getElementById("mTesters").textContent = sessions.length;
-      document.getElementById("mTop1").textContent = totalWords ? `${totalTop1}/${totalWords} (${Math.round((totalTop1 / totalWords) * 100)}%)` : "0%";
-      document.getElementById("mTop3").textContent = totalWords ? `${totalTop3}/${totalWords} (${Math.round((totalTop3 / totalWords) * 100)}%)` : "0%";
+      if (!shown) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color: var(--muted);">No data loaded yet.</td></tr>';
+      }
+
+      document.getElementById("mTesters").textContent = shown;
+      document.getElementById("mWords").textContent = String(totalWords);
       document.getElementById("mAvg").textContent = totalWords ? `${(totalMs / totalWords / 1000).toFixed(1)}s` : "0s";
+      document.getElementById("mStatus").textContent = "Later";
       renderSwipeSelect(sessions);
     }
 

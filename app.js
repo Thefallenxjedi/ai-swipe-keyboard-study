@@ -11,13 +11,14 @@ const FALLBACK_WORDS = [
   "mobile", "keyboard", "study", "model", "predict", "screen", "finger"
 ];
 
-// Permanent prediction backend. Free ngrok requires the skip-browser-warning header.
+// Permanent study backend. Free ngrok requires the skip-browser-warning header.
 const BACKEND_BASE = "https://dollar-stiffness-droop.ngrok-free.dev";
-let apiUrl = `${BACKEND_BASE}/predict`;
 const BACKEND_HEADERS = {
   "Content-Type": "application/json",
   "ngrok-skip-browser-warning": "true"
 };
+const LOG_RETRY_ATTEMPTS = 3;
+
 let userId = localStorage.getItem("ai_kb_user_id");
 if (!userId) {
   userId = "user_" + Math.random().toString(36).slice(2, 10);
@@ -26,7 +27,7 @@ if (!userId) {
 let testerName = "Tester-" + Math.floor(1000 + Math.random() * 9000);
 const sessionId = "sess_" + Date.now();
 
-let modelName = "unknown";
+const modelName = "collect";
 let profile = {
   userId,
   testerName,
@@ -38,12 +39,9 @@ let profile = {
   swipeFrequency: "Sometimes"
 };
 
-function modelSlug(name) {
-  return String(name || "unknown").split("/").pop().replace(/[^A-Za-z0-9._-]+/g, "-") || "unknown";
-}
-
 function makeRecordId() {
-  return `${modelSlug(modelName)}_${userId}_${testerName}`;
+  const userPart = String(userId || "").replace(/_/g, "-");
+  return `${userPart}_${testerName}`;
 }
 
 function refreshProfileIdentity() {
@@ -52,27 +50,6 @@ function refreshProfileIdentity() {
 }
 
 refreshProfileIdentity();
-
-async function loadModelName() {
-  try {
-    const res = await fetch(`${BACKEND_BASE}/health`, {
-      headers: { "ngrok-skip-browser-warning": "true" }
-    });
-    if (!res.ok) {
-      setLlmStatus(false);
-      return;
-    }
-    const data = await res.json();
-    if (data && data.model) {
-      modelName = data.model;
-      refreshProfileIdentity();
-    }
-    const live = llmIsLive(data);
-    setLlmStatus(live, live ? modelSlug(data.model || modelName) : "");
-  } catch {
-    setLlmStatus(false);
-  }
-}
 
 function persistLocalSession() {
   const payload = { profile: { ...profile }, results: [...results] };
@@ -93,8 +70,10 @@ let currentIdx = 0;
 let typed = "";
 let shiftOn = false;
 let wordStartTime = null;
-let currentTop3 = [];
 let results = [];
+let pendingLogs = [];
+let failedLogCount = 0;
+let submitting = false;
 
 // Swipe state
 let isSwiping = false;
@@ -113,23 +92,62 @@ const keyboardEl = document.getElementById("keyboard");
 const swipeCanvas = document.getElementById("swipeCanvas");
 const ctx = swipeCanvas.getContext("2d");
 const serverErrorBanner = document.getElementById("serverErrorBanner");
-const llmStatusEl = document.getElementById("llmStatus");
+const serverStatusEl = document.getElementById("serverStatus");
 
 function showServerError() {
   if (serverErrorBanner) serverErrorBanner.classList.remove("hidden");
 }
 
-function setLlmStatus(live, detail) {
-  if (!llmStatusEl) return;
-  llmStatusEl.classList.toggle("live", live);
-  llmStatusEl.classList.toggle("down", !live);
-  llmStatusEl.textContent = live ? `LLM live${detail ? " · " + detail : ""}` : "LLM not live";
+function setServerStatus(online) {
+  if (!serverStatusEl) return;
+  serverStatusEl.classList.toggle("live", online);
+  serverStatusEl.classList.toggle("down", !online);
+  serverStatusEl.textContent = online ? "Server online" : "Server offline";
 }
 
-function llmIsLive(health) {
-  if (!health || health.ok === false) return false;
-  const mode = String(health.mode || "").toLowerCase();
-  return mode.includes("model");
+async function checkServerStatus() {
+  try {
+    const res = await fetch(`${BACKEND_BASE}/health`, {
+      headers: { "ngrok-skip-browser-warning": "true" }
+    });
+    if (!res.ok) {
+      setServerStatus(false);
+      return false;
+    }
+    const data = await res.json();
+    const online = Boolean(data) && data.ok !== false;
+    setServerStatus(online);
+    return online;
+  } catch {
+    setServerStatus(false);
+    return false;
+  }
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function postLogWithRetry(entry) {
+  for (let attempt = 0; attempt < LOG_RETRY_ATTEMPTS; attempt++) {
+    try {
+      const res = await fetch(`${BACKEND_BASE}/log`, {
+        method: "POST",
+        headers: BACKEND_HEADERS,
+        body: JSON.stringify(entry)
+      });
+      if (res.ok) return true;
+    } catch {
+      // Retry below; localStorage already has this word
+    }
+    if (attempt < LOG_RETRY_ATTEMPTS - 1) {
+      await sleep(400 * (attempt + 1));
+    }
+  }
+  failedLogCount += 1;
+  showServerError();
+  persistLocalSession();
+  return false;
 }
 
 testerBadge.textContent = testerName;
@@ -262,7 +280,7 @@ keyboardEl.addEventListener("pointermove", (e) => {
   drawSwipeTrail();
 });
 
-keyboardEl.addEventListener("pointerup", async (e) => {
+keyboardEl.addEventListener("pointerup", (e) => {
   if (!isSwiping) return;
   isSwiping = false;
   swipePath.push(getRelCoords(e));
@@ -273,8 +291,7 @@ keyboardEl.addEventListener("pointerup", async (e) => {
     return;
   }
 
-  await requestPrediction();
-  await submitCurrentWord();
+  submitCurrentWord();
 });
 
 function handleActionKey(key) {
@@ -290,52 +307,13 @@ function handleActionKey(key) {
   }
 }
 
-async function requestPrediction() {
+function submitCurrentWord() {
+  if (submitting) return;
   const item = testQueue[currentIdx];
-  const rect = keyboardEl.getBoundingClientRect();
+  if (!item) return;
+  submitting = true;
 
-  if (!apiUrl) {
-    currentTop3 = [item.text, "the", "and"];
-    return;
-  }
-
-  try {
-    const res = await fetch(apiUrl, {
-      method: "POST",
-      headers: BACKEND_HEADERS,
-      body: JSON.stringify({
-        userId: profile.userId,
-        sessionId: profile.sessionId,
-        testerName: profile.testerName,
-        modelName: profile.modelName,
-        recordId: profile.recordId,
-        text: typed,
-        target: item.text,
-        swipePath,
-        keyboardWidth: Math.round(rect.width),
-        keyboardHeight: Math.round(rect.height)
-      })
-    });
-    if (!res.ok) {
-      showServerError();
-      return;
-    }
-    const data = await res.json();
-    if (Array.isArray(data.suggestions)) {
-      currentTop3 = data.suggestions.slice(0, 3);
-    }
-  } catch {
-    showServerError();
-  }
-}
-
-async function submitCurrentWord() {
-  const item = testQueue[currentIdx];
   const timeMs = wordStartTime ? Date.now() - wordStartTime : 0;
-  const targetLower = item.text.toLowerCase();
-  const top3Lower = currentTop3.map((w) => (w || "").toLowerCase());
-  const correctTop1 = top3Lower[0] === targetLower;
-  const correctTop3 = top3Lower.includes(targetLower);
   const rect = keyboardEl.getBoundingClientRect();
 
   const entry = {
@@ -347,32 +325,20 @@ async function submitCurrentWord() {
     targetWord: item.text,
     isPractice: item.isPractice,
     typed,
-    top3: currentTop3,
-    correctTop1,
-    correctTop3,
+    top3: null,
+    correctTop1: null,
+    correctTop3: null,
     timeMs,
-    swipePath,
+    swipePath: swipePath.map((p) => ({ x: p.x, y: p.y, t: p.t })),
     keyboardWidth: Math.round(rect.width),
     keyboardHeight: Math.round(rect.height)
   };
   results.push(entry);
   persistLocalSession();
-
-  if (apiUrl) {
-    const logUrl = apiUrl.replace(/\/predict\/?$/, "/log");
-    try {
-      const logRes = await fetch(logUrl, {
-        method: "POST",
-        headers: BACKEND_HEADERS,
-        body: JSON.stringify(entry)
-      });
-      if (!logRes.ok) showServerError();
-    } catch {
-      showServerError();
-    }
-  }
+  pendingLogs.push(postLogWithRetry(entry));
 
   currentIdx++;
+  submitting = false;
   if (currentIdx >= testQueue.length) {
     showEndScreen();
   } else {
@@ -384,25 +350,43 @@ function loadCurrentItem() {
   const item = testQueue[currentIdx];
   typed = "";
   swipePath = [];
-  currentTop3 = [];
   wordStartTime = null;
   targetEl.textContent = item.text;
   phaseLabel.textContent = `Word-${currentIdx + 1}`;
   progressBadge.textContent = `${currentIdx + 1} / ${testQueue.length}`;
 }
 
-function showEndScreen() {
+async function showEndScreen() {
   testScreen.classList.add("hidden");
   endScreen.classList.remove("hidden");
   progressBadge.textContent = "Done";
   document.getElementById("endTesterName").textContent = profile.testerName;
+
+  const summaryEl = document.getElementById("endSaveSummary");
+  const n = results.length;
+  const wordLabel = n === 1 ? "word" : "words";
+  if (summaryEl) {
+    summaryEl.textContent = `Saving ${n} ${wordLabel}…`;
+  }
+
+  await Promise.all(pendingLogs);
+  persistLocalSession();
+
+  if (!summaryEl) return;
+  if (failedLogCount > 0) {
+    summaryEl.textContent = `${n} ${wordLabel} saved on this device. Some could not be uploaded — please download your data and tell the organizer.`;
+  } else {
+    summaryEl.textContent = `${n} ${wordLabel} saved. They will be scored later.`;
+  }
 }
 
 document.getElementById("startTestBtn").addEventListener("click", async () => {
-  await loadModelName();
+  await checkServerStatus();
   testQueue = await loadTestQueue();
   currentIdx = 0;
   results = [];
+  pendingLogs = [];
+  failedLogCount = 0;
   persistLocalSession();
 
   startScreen.classList.add("hidden");
@@ -422,7 +406,7 @@ document.getElementById("downloadJsonBtn").addEventListener("click", () => {
   URL.revokeObjectURL(url);
 });
 
-loadModelName();
-setInterval(loadModelName, 5000);
+checkServerStatus();
+setInterval(checkServerStatus, 5000);
 
 window.addEventListener("resize", resizeCanvas);

@@ -11,7 +11,7 @@
     <header class="topbar">
       <div class="brand" id="testerBadge">AI Swipe Study</div>
       <div class="stats">
-        <span id="llmStatus" class="llm-status">LLM checking…</span>
+        <span id="serverStatus" class="llm-status">Server checking…</span>
         <span id="progressBadge">Setup</span>
       </div>
     </header>
@@ -21,7 +21,7 @@
     <section id="startScreen" class="screen">
       <div class="card">
         <h2>Welcome, <span id="testerNamePreview">Tester-0000</span></h2>
-        <p class="muted">Your swipes are recorded for a research study. No real names are collected.</p>
+        <p class="muted">Your swipes are saved for a research study. No real names are collected. Scoring happens later.</p>
         <button id="startTestBtn" class="primary-btn" type="button">Start Test</button>
       </div>
     </section>
@@ -48,6 +48,7 @@
       <div class="card">
         <h2>Study Complete!</h2>
         <p class="muted">Thank you for participating, <span id="endTesterName"></span>.</p>
+        <p class="muted" id="endSaveSummary">Your words were saved and will be scored later.</p>
         <button id="downloadJsonBtn" class="primary-btn" type="button">Download My Data (JSON)</button>
       </div>
     </section>
