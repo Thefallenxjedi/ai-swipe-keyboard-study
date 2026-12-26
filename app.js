@@ -11,8 +11,13 @@ const FALLBACK_WORDS = [
   "mobile", "keyboard", "study", "model", "predict", "screen", "finger"
 ];
 
-// Set your Kaggle / ngrok /predict URL here before deploying
-let apiUrl = "https://celebrity-plays-parameters-conducting.trycloudflare.com/predict";
+// Permanent prediction backend. Free ngrok requires the skip-browser-warning header.
+const BACKEND_BASE = "https://dollar-stiffness-droop.ngrok-free.dev";
+let apiUrl = `${BACKEND_BASE}/predict`;
+const BACKEND_HEADERS = {
+  "Content-Type": "application/json",
+  "ngrok-skip-browser-warning": "true"
+};
 let userId = localStorage.getItem("ai_kb_user_id");
 if (!userId) {
   userId = "user_" + Math.random().toString(36).slice(2, 10);
@@ -54,6 +59,11 @@ const targetEl = document.getElementById("targetText");
 const keyboardEl = document.getElementById("keyboard");
 const swipeCanvas = document.getElementById("swipeCanvas");
 const ctx = swipeCanvas.getContext("2d");
+const serverErrorBanner = document.getElementById("serverErrorBanner");
+
+function showServerError() {
+  if (serverErrorBanner) serverErrorBanner.classList.remove("hidden");
+}
 
 testerBadge.textContent = testerName;
 testerNamePreview.textContent = testerName;
@@ -225,7 +235,7 @@ async function requestPrediction() {
   try {
     const res = await fetch(apiUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: BACKEND_HEADERS,
       body: JSON.stringify({
         userId: profile.userId,
         sessionId: profile.sessionId,
@@ -236,13 +246,16 @@ async function requestPrediction() {
         keyboardHeight: Math.round(rect.height)
       })
     });
-    if (!res.ok) return;
+    if (!res.ok) {
+      showServerError();
+      return;
+    }
     const data = await res.json();
     if (Array.isArray(data.suggestions)) {
       currentTop3 = data.suggestions.slice(0, 3);
     }
   } catch {
-    // Ignore transient network errors
+    showServerError();
   }
 }
 
@@ -274,11 +287,16 @@ async function submitCurrentWord() {
 
   if (apiUrl) {
     const logUrl = apiUrl.replace(/\/predict\/?$/, "/log");
-    fetch(logUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(entry)
-    }).catch(() => {});
+    try {
+      const logRes = await fetch(logUrl, {
+        method: "POST",
+        headers: BACKEND_HEADERS,
+        body: JSON.stringify(entry)
+      });
+      if (!logRes.ok) showServerError();
+    } catch {
+      showServerError();
+    }
   }
 
   currentIdx++;
