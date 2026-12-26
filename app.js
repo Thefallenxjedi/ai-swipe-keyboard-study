@@ -26,14 +26,67 @@ if (!userId) {
 let testerName = "Tester-" + Math.floor(1000 + Math.random() * 9000);
 const sessionId = "sess_" + Date.now();
 
+let modelName = "unknown";
 let profile = {
   userId,
   testerName,
   sessionId,
+  modelName,
+  recordId: "",
   phoneModel: "",
   hand: "Right",
   swipeFrequency: "Sometimes"
 };
+
+function modelSlug(name) {
+  return String(name || "unknown").split("/").pop().replace(/[^A-Za-z0-9._-]+/g, "-") || "unknown";
+}
+
+function makeRecordId() {
+  return `${modelSlug(modelName)}_${userId}_${testerName}`;
+}
+
+function refreshProfileIdentity() {
+  profile.modelName = modelName;
+  profile.recordId = makeRecordId();
+}
+
+refreshProfileIdentity();
+
+async function loadModelName() {
+  try {
+    const res = await fetch(`${BACKEND_BASE}/health`, {
+      headers: { "ngrok-skip-browser-warning": "true" }
+    });
+    if (!res.ok) {
+      setLlmStatus(false);
+      return;
+    }
+    const data = await res.json();
+    if (data && data.model) {
+      modelName = data.model;
+      refreshProfileIdentity();
+    }
+    const live = llmIsLive(data);
+    setLlmStatus(live, live ? modelSlug(data.model || modelName) : "");
+  } catch {
+    setLlmStatus(false);
+  }
+}
+
+function persistLocalSession() {
+  const payload = { profile: { ...profile }, results: [...results] };
+  try {
+    localStorage.setItem(`ai_kb_session_${sessionId}`, JSON.stringify(payload));
+    const index = JSON.parse(localStorage.getItem("ai_kb_local_session_ids") || "[]");
+    if (!index.includes(sessionId)) {
+      index.push(sessionId);
+      localStorage.setItem("ai_kb_local_session_ids", JSON.stringify(index));
+    }
+  } catch {
+    // Ignore quota errors; the server log and JSON download remain backups
+  }
+}
 
 let testQueue = [];
 let currentIdx = 0;
@@ -60,9 +113,23 @@ const keyboardEl = document.getElementById("keyboard");
 const swipeCanvas = document.getElementById("swipeCanvas");
 const ctx = swipeCanvas.getContext("2d");
 const serverErrorBanner = document.getElementById("serverErrorBanner");
+const llmStatusEl = document.getElementById("llmStatus");
 
 function showServerError() {
   if (serverErrorBanner) serverErrorBanner.classList.remove("hidden");
+}
+
+function setLlmStatus(live, detail) {
+  if (!llmStatusEl) return;
+  llmStatusEl.classList.toggle("live", live);
+  llmStatusEl.classList.toggle("down", !live);
+  llmStatusEl.textContent = live ? `LLM live${detail ? " · " + detail : ""}` : "LLM not live";
+}
+
+function llmIsLive(health) {
+  if (!health || health.ok === false) return false;
+  const mode = String(health.mode || "").toLowerCase();
+  return mode.includes("model");
 }
 
 testerBadge.textContent = testerName;
@@ -239,6 +306,9 @@ async function requestPrediction() {
       body: JSON.stringify({
         userId: profile.userId,
         sessionId: profile.sessionId,
+        testerName: profile.testerName,
+        modelName: profile.modelName,
+        recordId: profile.recordId,
         text: typed,
         target: item.text,
         swipePath,
@@ -272,6 +342,8 @@ async function submitCurrentWord() {
     testerName: profile.testerName,
     userId: profile.userId,
     sessionId: profile.sessionId,
+    modelName: profile.modelName,
+    recordId: profile.recordId,
     targetWord: item.text,
     isPractice: item.isPractice,
     typed,
@@ -284,6 +356,7 @@ async function submitCurrentWord() {
     keyboardHeight: Math.round(rect.height)
   };
   results.push(entry);
+  persistLocalSession();
 
   if (apiUrl) {
     const logUrl = apiUrl.replace(/\/predict\/?$/, "/log");
@@ -326,9 +399,11 @@ function showEndScreen() {
 }
 
 document.getElementById("startTestBtn").addEventListener("click", async () => {
+  await loadModelName();
   testQueue = await loadTestQueue();
   currentIdx = 0;
   results = [];
+  persistLocalSession();
 
   startScreen.classList.add("hidden");
   testScreen.classList.remove("hidden");
@@ -342,9 +417,12 @@ document.getElementById("downloadJsonBtn").addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `${profile.testerName}-${Date.now()}.json`;
+  a.download = `${profile.recordId || profile.testerName}-${Date.now()}.json`;
   a.click();
   URL.revokeObjectURL(url);
 });
+
+loadModelName();
+setInterval(loadModelName, 5000);
 
 window.addEventListener("resize", resizeCanvas);
