@@ -46,7 +46,9 @@
       <table>
         <thead>
           <tr>
+            <th>Record</th>
             <th>Tester</th>
+            <th>Model</th>
             <th>Words</th>
             <th>Top-1</th>
             <th>Top-3</th>
@@ -54,7 +56,7 @@
           </tr>
         </thead>
         <tbody id="tableBody">
-          <tr><td colspan="5" style="color: var(--muted);">No data loaded yet.</td></tr>
+          <tr><td colspan="7" style="color: var(--muted);">No data loaded yet.</td></tr>
         </tbody>
       </table>
     </div>
@@ -191,7 +193,7 @@
     function renderSessions(sessions) {
       const tbody = document.getElementById("tableBody");
       if (!sessions.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="color: var(--muted);">No data loaded yet.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="color: var(--muted);">No data loaded yet.</td></tr>';
         return;
       }
 
@@ -212,9 +214,13 @@
         totalTop3 += t3;
         totalMs += ms;
 
+        const model = s.profile?.modelName || scored.find((r) => r.modelName)?.modelName || "—";
+        const recordId = s.profile?.recordId || scored.find((r) => r.recordId)?.recordId || "—";
         const tr = document.createElement("tr");
         tr.innerHTML = `
+          <td>${recordId}</td>
           <td>${s.profile?.testerName || "Unknown"}</td>
+          <td>${model}</td>
           <td>${n}</td>
           <td>${t1}/${n} (${Math.round((t1 / n) * 100)}%)</td>
           <td>${t3}/${n} (${Math.round((t3 / n) * 100)}%)</td>
@@ -240,21 +246,55 @@
     const DEFAULT_RESULTS_URL = "https://dollar-stiffness-droop.ngrok-free.dev/results";
     document.getElementById("serverUrl").value = DEFAULT_RESULTS_URL;
 
+    function readLocalSessions() {
+      const ids = JSON.parse(localStorage.getItem("ai_kb_local_session_ids") || "[]");
+      return ids.map((id) => {
+        try { return JSON.parse(localStorage.getItem(`ai_kb_session_${id}`) || "null"); }
+        catch { return null; }
+      }).filter(Boolean);
+    }
+
+    function mergeSessions(serverSessions, localSessions) {
+      const byId = new Map();
+      [...serverSessions, ...localSessions].forEach((session) => {
+        const id = session?.profile?.sessionId;
+        if (!id) return;
+        const prev = byId.get(id);
+        if (!prev || (session.results || []).length >= (prev.results || []).length) {
+          const merged = {
+            profile: { ...(prev?.profile || {}), ...(session.profile || {}) },
+            results: session.results || prev?.results || []
+          };
+          if (prev && (prev.results || []).some((r) => r.swipePath) && !(merged.results || []).some((r) => r.swipePath)) {
+            merged.results = prev.results;
+          }
+          byId.set(id, merged);
+        } else if (prev && !(prev.results || []).some((r) => r.swipePath) && (session.results || []).some((r) => r.swipePath)) {
+          byId.set(id, { profile: { ...prev.profile, ...session.profile }, results: session.results });
+        }
+      });
+      return Array.from(byId.values());
+    }
+
     async function loadFromServer(url) {
       if (!url) return;
+      const localSessions = readLocalSessions();
       try {
         const res = await fetch(url, {
           headers: { "ngrok-skip-browser-warning": "true" }
         });
-        if (!res.ok) return;
+        if (!res.ok) {
+          if (localSessions.length) renderSessions(localSessions);
+          return;
+        }
         const data = await res.json();
-        const sessions = Array.isArray(data) ? data : data.sessions || [];
+        const sessions = mergeSessions(Array.isArray(data) ? data : data.sessions || [], localSessions);
         if (sessions.length) {
           localStorage.setItem("ai_kb_saved_sessions", JSON.stringify(sessions));
           renderSessions(sessions);
         }
       } catch {
-        // Server might not expose GET /results yet
+        if (localSessions.length) renderSessions(localSessions);
       }
     }
 
@@ -264,8 +304,11 @@
 
     drawSwipeViz(null);
     const cached = localStorage.getItem("ai_kb_saved_sessions");
+    const localSessions = readLocalSessions();
     if (cached) {
-      try { renderSessions(JSON.parse(cached)); } catch {}
+      try { renderSessions(mergeSessions(JSON.parse(cached), localSessions)); } catch {}
+    } else if (localSessions.length) {
+      renderSessions(localSessions);
     }
     loadFromServer(DEFAULT_RESULTS_URL);
   </script>
