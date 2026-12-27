@@ -5,6 +5,7 @@
     "sessionId": "sess_1798223581494",
     "model": "qwen3-0.6b-lr2e-4",
     "mode": "live",
+    "letters32_method": "32 equidistant points, nearest key centre (CHI 2025)",
     "rawDatasetId": "user-jbu4a7so_Tester-5516",
     "datasetId": "qwen3-0.6b-lr2e-4_user-jbu4a7so_Tester-5516"
   },
@@ -508,7 +509,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223588.012396
+      "server_time": 1798223588.012396,
+      "letters32": "hhhggffrreerrttyyujjjkkllllllooo"
     },
     {
       "testerName": "Tester-5516",
@@ -1254,7 +1256,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223591.701746
+      "server_time": 1798223591.701746,
+      "letters32": "wertghjkkooiuytrrfghjkkllkjhgfdd"
     },
     {
       "testerName": "Tester-5516",
@@ -1865,7 +1868,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223595.2752013
+      "server_time": 1798223595.2752013,
+      "letters32": "sssswerrttyuuiiopppllkkjhhggtree"
     },
     {
       "testerName": "Tester-5516",
@@ -2211,7 +2215,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223598.7697124
+      "server_time": 1798223598.7697124,
+      "letters32": "ttttgggggghhhhhhhyyyyytttrrrreee"
     },
     {
       "testerName": "Tester-5516",
@@ -2817,7 +2822,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223602.3526936
+      "server_time": 1798223602.3526936,
+      "letters32": "qwwddffghhjuuiiuhhhgvccccvbbnnkk"
     },
     {
       "testerName": "Tester-5516",
@@ -3638,7 +3644,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223606.156693
+      "server_time": 1798223606.156693,
+      "letters32": "bbvgffrrtyuuioijytrrewertyhhjnnn"
     },
     {
       "testerName": "Tester-5516",
@@ -4114,7 +4121,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223609.608123
+      "server_time": 1798223609.608123,
+      "letters32": "fgghhhjjjkioiiiuuuygggggffcccxxx"
     },
     {
       "testerName": "Tester-5516",
@@ -4755,7 +4763,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223612.7072322
+      "server_time": 1798223612.7072322,
+      "letters32": "jjjuuuijjkmmmmmmlllppookjhggfdsa"
     },
     {
       "testerName": "Tester-5516",
@@ -5186,7 +5195,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223615.4827118
+      "server_time": 1798223615.4827118,
+      "letters32": "oiiiujhhhhhvvvvvvvvccffffddeeerr"
     },
     {
       "testerName": "Tester-5516",
@@ -5837,7 +5847,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223618.8927715
+      "server_time": 1798223618.8927715,
+      "letters32": "llkkjhhggffdssaazzzzzzxxxfffggyy"
     },
     {
       "testerName": "Tester-5516",
@@ -6228,7 +6239,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223622.0282447
+      "server_time": 1798223622.0282447,
+      "letters32": "dffggghhjjkkkkoooooiiiuuuyhggggg"
     },
     {
       "testerName": "Tester-5516",
@@ -7184,7 +7196,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223626.1202757
+      "server_time": 1798223626.1202757,
+      "letters32": "mmllooiijhhbbnnjkkiioolllkjhgfre"
     },
     {
       "testerName": "Tester-5516",
@@ -8460,7 +8473,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223631.066588
+      "server_time": 1798223631.066588,
+      "letters32": "mjhgfertyyhhbbnjkoiuytdsaasrrrdd"
     },
     {
       "testerName": "Tester-5516",
@@ -9701,7 +9715,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223635.7485194
+      "server_time": 1798223635.7485194,
+      "letters32": "ssdffggttyuujkiiuuyyggffddffggyy"
     },
     {
       "testerName": "Tester-5516",
@@ -10367,7 +10382,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223639.3423173
+      "server_time": 1798223639.3423173,
+      "letters32": "mmllllooiijhggccxdddderttyujkkll"
     },
     {
       "testerName": "Tester-5516",
@@ -11458,7 +11474,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223645.797604
+      "server_time": 1798223645.797604,
+      "letters32": "poiuyytredddfghjjiuhhggvccccggtt"
     },
     {
       "testerName": "Tester-5516",
@@ -12304,7 +12321,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223649.615691
+      "server_time": 1798223649.615691,
+      "letters32": "ssddffccccccffffrreerrtghhjjjnnn"
     },
     {
       "testerName": "Tester-5516",
@@ -13045,7 +13063,8 @@
       ],
       "keyboardWidth": 352,
       "keyboardHeight": 202,
-      "server_time": 1798223653.2604885
+      "server_time": 1798223653.2604885,
+      "letters32": "fghhhjuuiiiujjjjnnnbbbvvgfffdeer"
     }
   ],
   "score": {

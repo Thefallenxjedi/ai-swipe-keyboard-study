@@ -1,0 +1,1384 @@
+{
+  "profile": {
+    "testerName": "Tester-3677",
+    "userId": "user_wl3ohc17",
+    "sessionId": "sess_1798369264072",
+    "model": null,
+    "mode": "collect",
+    "letters32_method": "32 equidistant points, nearest key centre (CHI 2025)",
+    "rawDatasetId": "user-wl3ohc17_Tester-3677",
+    "datasetId": "user-wl3ohc17_Tester-3677"
+  },
+  "results": [
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "hello",
+      "isPractice": true,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 112,
+      "swipePath": [
+        {
+          "x": 102,
+          "y": 105,
+          "t": 1798369280680
+        },
+        {
+          "x": 102,
+          "y": 105,
+          "t": 1798369280697
+        },
+        {
+          "x": 102,
+          "y": 105,
+          "t": 1798369280712
+        },
+        {
+          "x": 102,
+          "y": 105,
+          "t": 1798369280729
+        },
+        {
+          "x": 102,
+          "y": 105,
+          "t": 1798369280746
+        },
+        {
+          "x": 102,
+          "y": 105,
+          "t": 1798369280777
+        },
+        {
+          "x": 102,
+          "y": 105,
+          "t": 1798369280791
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": null,
+      "block": null,
+      "server_time": 1798369281.3892891,
+      "letters32": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "start",
+      "isPractice": true,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 116,
+      "swipePath": [
+        {
+          "x": 182,
+          "y": 90,
+          "t": 1798369281142
+        },
+        {
+          "x": 182,
+          "y": 90,
+          "t": 1798369281161
+        },
+        {
+          "x": 182,
+          "y": 90,
+          "t": 1798369281178
+        },
+        {
+          "x": 182,
+          "y": 90,
+          "t": 1798369281225
+        },
+        {
+          "x": 182,
+          "y": 90,
+          "t": 1798369281240
+        },
+        {
+          "x": 182,
+          "y": 90,
+          "t": 1798369281257
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": null,
+      "block": null,
+      "server_time": 1798369281.4346893,
+      "letters32": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "world",
+      "isPractice": true,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 99,
+      "swipePath": [
+        {
+          "x": 118,
+          "y": 88,
+          "t": 1798369280927
+        },
+        {
+          "x": 118,
+          "y": 88,
+          "t": 1798369280945
+        },
+        {
+          "x": 118,
+          "y": 88,
+          "t": 1798369280974
+        },
+        {
+          "x": 118,
+          "y": 88,
+          "t": 1798369280992
+        },
+        {
+          "x": 118,
+          "y": 88,
+          "t": 1798369281009
+        },
+        {
+          "x": 118,
+          "y": 88,
+          "t": 1798369281026
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": null,
+      "block": null,
+      "server_time": 1798369281.5213852,
+      "letters32": "dddddddddddddddddddddddddddddddd"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "what",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 113,
+      "swipePath": [
+        {
+          "x": 181,
+          "y": 84,
+          "t": 1798369281396
+        },
+        {
+          "x": 181,
+          "y": 84,
+          "t": 1798369281412
+        },
+        {
+          "x": 181,
+          "y": 84,
+          "t": 1798369281429
+        },
+        {
+          "x": 181,
+          "y": 84,
+          "t": 1798369281446
+        },
+        {
+          "x": 181,
+          "y": 84,
+          "t": 1798369281462
+        },
+        {
+          "x": 181,
+          "y": 84,
+          "t": 1798369281479
+        },
+        {
+          "x": 181,
+          "y": 84,
+          "t": 1798369281495
+        },
+        {
+          "x": 181,
+          "y": 84,
+          "t": 1798369281509
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 1,
+      "block": 1,
+      "server_time": 1798369281.6788063,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "you",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 118,
+      "swipePath": [
+        {
+          "x": 165,
+          "y": 72,
+          "t": 1798369281675
+        },
+        {
+          "x": 165,
+          "y": 72,
+          "t": 1798369281695
+        },
+        {
+          "x": 165,
+          "y": 72,
+          "t": 1798369281711
+        },
+        {
+          "x": 165,
+          "y": 72,
+          "t": 1798369281742
+        },
+        {
+          "x": 165,
+          "y": 72,
+          "t": 1798369281758
+        },
+        {
+          "x": 165,
+          "y": 72,
+          "t": 1798369281774
+        },
+        {
+          "x": 165,
+          "y": 72,
+          "t": 1798369281792
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 2,
+      "block": 1,
+      "server_time": 1798369281.9624994,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "tomorrow",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 93,
+      "swipePath": [
+        {
+          "x": 188,
+          "y": 92,
+          "t": 1798369282416
+        },
+        {
+          "x": 188,
+          "y": 92,
+          "t": 1798369282427
+        },
+        {
+          "x": 188,
+          "y": 92,
+          "t": 1798369282459
+        },
+        {
+          "x": 188,
+          "y": 92,
+          "t": 1798369282478
+        },
+        {
+          "x": 188,
+          "y": 92,
+          "t": 1798369282494
+        },
+        {
+          "x": 188,
+          "y": 92,
+          "t": 1798369282509
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 3,
+      "block": 1,
+      "server_time": 1798369282.693194,
+      "letters32": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "worked",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 96,
+      "swipePath": [
+        {
+          "x": 187,
+          "y": 91,
+          "t": 1798369282628
+        },
+        {
+          "x": 187,
+          "y": 91,
+          "t": 1798369282645
+        },
+        {
+          "x": 187,
+          "y": 91,
+          "t": 1798369282692
+        },
+        {
+          "x": 187,
+          "y": 91,
+          "t": 1798369282712
+        },
+        {
+          "x": 187,
+          "y": 91,
+          "t": 1798369282724
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 4,
+      "block": 1,
+      "server_time": 1798369282.8928053,
+      "letters32": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "is",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 97,
+      "swipePath": [
+        {
+          "x": 187,
+          "y": 88,
+          "t": 1798369282861
+        },
+        {
+          "x": 187,
+          "y": 88,
+          "t": 1798369282877
+        },
+        {
+          "x": 187,
+          "y": 88,
+          "t": 1798369282895
+        },
+        {
+          "x": 187,
+          "y": 88,
+          "t": 1798369282911
+        },
+        {
+          "x": 187,
+          "y": 88,
+          "t": 1798369282927
+        },
+        {
+          "x": 187,
+          "y": 88,
+          "t": 1798369282944
+        },
+        {
+          "x": 187,
+          "y": 88,
+          "t": 1798369282958
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 5,
+      "block": 1,
+      "server_time": 1798369283.1261327,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "glad",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 113,
+      "swipePath": [
+        {
+          "x": 189,
+          "y": 87,
+          "t": 1798369283081
+        },
+        {
+          "x": 189,
+          "y": 87,
+          "t": 1798369283094
+        },
+        {
+          "x": 189,
+          "y": 87,
+          "t": 1798369283111
+        },
+        {
+          "x": 189,
+          "y": 87,
+          "t": 1798369283142
+        },
+        {
+          "x": 189,
+          "y": 87,
+          "t": 1798369283161
+        },
+        {
+          "x": 189,
+          "y": 87,
+          "t": 1798369283175
+        },
+        {
+          "x": 189,
+          "y": 87,
+          "t": 1798369283194
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 6,
+      "block": 1,
+      "server_time": 1798369283.3655741,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "morning",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 97,
+      "swipePath": [
+        {
+          "x": 188,
+          "y": 82,
+          "t": 1798369283310
+        },
+        {
+          "x": 188,
+          "y": 82,
+          "t": 1798369283326
+        },
+        {
+          "x": 188,
+          "y": 82,
+          "t": 1798369283344
+        },
+        {
+          "x": 188,
+          "y": 82,
+          "t": 1798369283361
+        },
+        {
+          "x": 188,
+          "y": 82,
+          "t": 1798369283377
+        },
+        {
+          "x": 188,
+          "y": 82,
+          "t": 1798369283393
+        },
+        {
+          "x": 188,
+          "y": 82,
+          "t": 1798369283407
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 7,
+      "block": 1,
+      "server_time": 1798369283.575009,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "fox",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 98,
+      "swipePath": [
+        {
+          "x": 189,
+          "y": 84,
+          "t": 1798369283510
+        },
+        {
+          "x": 189,
+          "y": 84,
+          "t": 1798369283526
+        },
+        {
+          "x": 189,
+          "y": 84,
+          "t": 1798369283543
+        },
+        {
+          "x": 189,
+          "y": 84,
+          "t": 1798369283577
+        },
+        {
+          "x": 189,
+          "y": 84,
+          "t": 1798369283594
+        },
+        {
+          "x": 189,
+          "y": 84,
+          "t": 1798369283608
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 8,
+      "block": 1,
+      "server_time": 1798369283.7797706,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "call",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 99,
+      "swipePath": [
+        {
+          "x": 191,
+          "y": 82,
+          "t": 1798369283725
+        },
+        {
+          "x": 191,
+          "y": 82,
+          "t": 1798369283745
+        },
+        {
+          "x": 191,
+          "y": 82,
+          "t": 1798369283760
+        },
+        {
+          "x": 191,
+          "y": 82,
+          "t": 1798369283778
+        },
+        {
+          "x": 191,
+          "y": 82,
+          "t": 1798369283794
+        },
+        {
+          "x": 191,
+          "y": 82,
+          "t": 1798369283811
+        },
+        {
+          "x": 191,
+          "y": 82,
+          "t": 1798369283824
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 9,
+      "block": 1,
+      "server_time": 1798369283.9906182,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "waiting",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 112,
+      "swipePath": [
+        {
+          "x": 194,
+          "y": 79,
+          "t": 1798369290873
+        },
+        {
+          "x": 194,
+          "y": 79,
+          "t": 1798369290887
+        },
+        {
+          "x": 194,
+          "y": 79,
+          "t": 1798369290904
+        },
+        {
+          "x": 194,
+          "y": 79,
+          "t": 1798369290954
+        },
+        {
+          "x": 194,
+          "y": 79,
+          "t": 1798369290970
+        },
+        {
+          "x": 194,
+          "y": 79,
+          "t": 1798369290985
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 10,
+      "block": 1,
+      "server_time": 1798369291.167579,
+      "letters32": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "this",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 61,
+      "swipePath": [
+        {
+          "x": 189,
+          "y": 73,
+          "t": 1798369291123
+        },
+        {
+          "x": 189,
+          "y": 73,
+          "t": 1798369291137
+        },
+        {
+          "x": 189,
+          "y": 73,
+          "t": 1798369291155
+        },
+        {
+          "x": 189,
+          "y": 73,
+          "t": 1798369291170
+        },
+        {
+          "x": 189,
+          "y": 73,
+          "t": 1798369291184
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 11,
+      "block": 1,
+      "server_time": 1798369291.44395,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "are",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 65,
+      "swipePath": [
+        {
+          "x": 181,
+          "y": 74,
+          "t": 1798369291303
+        },
+        {
+          "x": 181,
+          "y": 74,
+          "t": 1798369291320
+        },
+        {
+          "x": 181,
+          "y": 74,
+          "t": 1798369291337
+        },
+        {
+          "x": 181,
+          "y": 74,
+          "t": 1798369291354
+        },
+        {
+          "x": 181,
+          "y": 74,
+          "t": 1798369291367
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 12,
+      "block": 1,
+      "server_time": 1798369291.5518558,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "expensive",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 81,
+      "swipePath": [
+        {
+          "x": 175,
+          "y": 79,
+          "t": 1798369291486
+        },
+        {
+          "x": 175,
+          "y": 79,
+          "t": 1798369291503
+        },
+        {
+          "x": 175,
+          "y": 79,
+          "t": 1798369291520
+        },
+        {
+          "x": 175,
+          "y": 79,
+          "t": 1798369291537
+        },
+        {
+          "x": 175,
+          "y": 79,
+          "t": 1798369291553
+        },
+        {
+          "x": 175,
+          "y": 79,
+          "t": 1798369291567
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 13,
+      "block": 1,
+      "server_time": 1798369291.7363448,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "plane",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 90,
+      "swipePath": [
+        {
+          "x": 172,
+          "y": 82,
+          "t": 1798369291660
+        },
+        {
+          "x": 172,
+          "y": 82,
+          "t": 1798369291669
+        },
+        {
+          "x": 172,
+          "y": 82,
+          "t": 1798369291687
+        },
+        {
+          "x": 172,
+          "y": 82,
+          "t": 1798369291716
+        },
+        {
+          "x": 172,
+          "y": 82,
+          "t": 1798369291739
+        },
+        {
+          "x": 172,
+          "y": 82,
+          "t": 1798369291749
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 14,
+      "block": 1,
+      "server_time": 1798369291.9203384,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "mom",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 80,
+      "swipePath": [
+        {
+          "x": 172,
+          "y": 82,
+          "t": 1798369291836
+        },
+        {
+          "x": 172,
+          "y": 82,
+          "t": 1798369291853
+        },
+        {
+          "x": 172,
+          "y": 82,
+          "t": 1798369291884
+        },
+        {
+          "x": 172,
+          "y": 82,
+          "t": 1798369291904
+        },
+        {
+          "x": 172,
+          "y": 82,
+          "t": 1798369291916
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 15,
+      "block": 1,
+      "server_time": 1798369292.085976,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "catch",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 79,
+      "swipePath": [
+        {
+          "x": 171,
+          "y": 82,
+          "t": 1798369292005
+        },
+        {
+          "x": 171,
+          "y": 82,
+          "t": 1798369292020
+        },
+        {
+          "x": 171,
+          "y": 82,
+          "t": 1798369292037
+        },
+        {
+          "x": 171,
+          "y": 82,
+          "t": 1798369292054
+        },
+        {
+          "x": 171,
+          "y": 82,
+          "t": 1798369292070
+        },
+        {
+          "x": 171,
+          "y": 82,
+          "t": 1798369292084
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 16,
+      "block": 1,
+      "server_time": 1798369292.2576246,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "available",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 95,
+      "swipePath": [
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292153
+        },
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292170
+        },
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292187
+        },
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292202
+        },
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292219
+        },
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292235
+        },
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292248
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 17,
+      "block": 1,
+      "server_time": 1798369292.4174075,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "thanks",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 117,
+      "swipePath": [
+        {
+          "x": 171,
+          "y": 80,
+          "t": 1798369292317
+        },
+        {
+          "x": 171,
+          "y": 80,
+          "t": 1798369292336
+        },
+        {
+          "x": 171,
+          "y": 80,
+          "t": 1798369292368
+        },
+        {
+          "x": 171,
+          "y": 80,
+          "t": 1798369292385
+        },
+        {
+          "x": 171,
+          "y": 80,
+          "t": 1798369292402
+        },
+        {
+          "x": 171,
+          "y": 80,
+          "t": 1798369292419
+        },
+        {
+          "x": 171,
+          "y": 80,
+          "t": 1798369292434
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 18,
+      "block": 1,
+      "server_time": 1798369292.6045706,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "hey",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 117,
+      "swipePath": [
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292501
+        },
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292520
+        },
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292536
+        },
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292568
+        },
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292586
+        },
+        {
+          "x": 171,
+          "y": 81,
+          "t": 1798369292618
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 19,
+      "block": 1,
+      "server_time": 1798369292.7887523,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "request",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 117,
+      "swipePath": [
+        {
+          "x": 169,
+          "y": 80,
+          "t": 1798369292668
+        },
+        {
+          "x": 169,
+          "y": 80,
+          "t": 1798369292686
+        },
+        {
+          "x": 169,
+          "y": 80,
+          "t": 1798369292703
+        },
+        {
+          "x": 169,
+          "y": 80,
+          "t": 1798369292719
+        },
+        {
+          "x": 169,
+          "y": 80,
+          "t": 1798369292735
+        },
+        {
+          "x": 169,
+          "y": 80,
+          "t": 1798369292753
+        },
+        {
+          "x": 169,
+          "y": 80,
+          "t": 1798369292785
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 20,
+      "block": 1,
+      "server_time": 1798369292.9571645,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "have",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 96,
+      "swipePath": [
+        {
+          "x": 168,
+          "y": 81,
+          "t": 1798369292819
+        },
+        {
+          "x": 168,
+          "y": 81,
+          "t": 1798369292835
+        },
+        {
+          "x": 168,
+          "y": 81,
+          "t": 1798369292853
+        },
+        {
+          "x": 168,
+          "y": 81,
+          "t": 1798369292869
+        },
+        {
+          "x": 168,
+          "y": 81,
+          "t": 1798369292886
+        },
+        {
+          "x": 168,
+          "y": 81,
+          "t": 1798369292914
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 21,
+      "block": 2,
+      "server_time": 1798369293.084886,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    },
+    {
+      "testerName": "Tester-3677",
+      "userId": "user_wl3ohc17",
+      "sessionId": "sess_1798369264072",
+      "modelName": "collect",
+      "recordId": "user-wl3ohc17_Tester-3677",
+      "targetWord": "the",
+      "isPractice": false,
+      "typed": "",
+      "top3": null,
+      "correctTop1": null,
+      "correctTop3": null,
+      "timeMs": 96,
+      "swipePath": [
+        {
+          "x": 170,
+          "y": 79,
+          "t": 1798369292969
+        },
+        {
+          "x": 170,
+          "y": 79,
+          "t": 1798369292986
+        },
+        {
+          "x": 170,
+          "y": 79,
+          "t": 1798369293002
+        },
+        {
+          "x": 170,
+          "y": 79,
+          "t": 1798369293033
+        },
+        {
+          "x": 170,
+          "y": 79,
+          "t": 1798369293053
+        },
+        {
+          "x": 170,
+          "y": 79,
+          "t": 1798369293065
+        }
+      ],
+      "keyboardWidth": 352,
+      "keyboardHeight": 202,
+      "wordlist_version": "v2-120",
+      "testPosition": 22,
+      "block": 2,
+      "server_time": 1798369293.2352407,
+      "letters32": "gggggggggggggggggggggggggggggggg"
+    }
+  ],
+  "score": {
+    "testWords": 22,
+    "top1Correct": null,
+    "top3Correct": null,
+    "avgTimeMs": 97,
+    "scored": false,
+    "status": "not scored yet"
+  },
+  "modelScores": {},
+  "scored": false
+}
