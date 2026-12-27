@@ -5,10 +5,23 @@ const ROWS = [
   ["SPACE", "NEXT"]
 ];
 
-const FALLBACK_PRACTICE = ["hello", "world", "swipe"];
+const WORDLIST_VERSION = "v2-120";
+const MIN_TEST_WORDS = 20;
+const BLOCK_SIZE = 20;
+const FALLBACK_PRACTICE = ["hello", "world", "start"];
 const FALLBACK_WORDS = [
-  "the", "quick", "brown", "fox", "jumps", "over", "lazy", "dog",
-  "mobile", "keyboard", "study", "model", "predict", "screen", "finger"
+  "what", "you", "tomorrow", "worked", "is", "glad", "morning", "fox", "call", "waiting",
+  "this", "are", "expensive", "plane", "mom", "catch", "available", "thanks", "hey", "request",
+  "have", "the", "sensitive", "happen", "ink", "agreed", "possible", "mad", "would", "feeling",
+  "with", "can", "problem", "plenty", "sad", "asking", "holiday", "good", "to", "concern",
+  "that", "get", "definitely", "forget", "we", "silly", "anything", "flu", "better", "yesterday",
+  "will", "it", "chocolate", "attend", "pig", "wise", "different", "keep", "rat", "message",
+  "need", "for", "surprise", "sorry", "hop", "wait", "important", "sky", "could", "walking",
+  "your", "not", "information", "finish", "ear", "draft", "weather", "should", "on", "suggest",
+  "please", "see", "connected", "doctor", "me", "dates", "question", "fix", "soon", "earlier",
+  "about", "in", "absolutely", "flower", "pot", "wild", "restaurant", "been", "fly", "country",
+  "here", "too", "wondering", "cancel", "pit", "hero", "password", "hat", "office", "parking",
+  "they", "and", "special", "signal", "hub", "ahead", "internet", "phone", "do", "biggest"
 ];
 
 // Permanent study backend. Free ngrok requires the skip-browser-warning header.
@@ -34,6 +47,7 @@ let profile = {
   sessionId,
   modelName,
   recordId: "",
+  wordlist_version: WORDLIST_VERSION,
   phoneModel: "",
   hand: "Right",
   swipeFrequency: "Sometimes"
@@ -47,6 +61,7 @@ function makeRecordId() {
 function refreshProfileIdentity() {
   profile.modelName = modelName;
   profile.recordId = makeRecordId();
+  profile.wordlist_version = WORDLIST_VERSION;
 }
 
 refreshProfileIdentity();
@@ -72,8 +87,11 @@ let shiftOn = false;
 let wordStartTime = null;
 let results = [];
 let pendingLogs = [];
+let unsentLogs = [];
 let failedLogCount = 0;
 let submitting = false;
+let finishPrompted = false;
+let sessionEnded = false;
 
 // Swipe state
 let isSwiping = false;
@@ -88,6 +106,10 @@ const testScreen = document.getElementById("testScreen");
 const endScreen = document.getElementById("endScreen");
 const phaseLabel = document.getElementById("phaseLabel");
 const targetEl = document.getElementById("targetText");
+const progressHint = document.getElementById("progressHint");
+const finishBtn = document.getElementById("finishBtn");
+const finishHint = document.getElementById("finishHint");
+const leaveAnywayBtn = document.getElementById("leaveAnywayBtn");
 const keyboardEl = document.getElementById("keyboard");
 const swipeCanvas = document.getElementById("swipeCanvas");
 const ctx = swipeCanvas.getContext("2d");
@@ -128,7 +150,32 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function testWordsDone() {
+  return results.filter((r) => !r.isPractice).length;
+}
+
+function updateProgressUi() {
+  const done = testWordsDone();
+  if (progressBadge) {
+    progressBadge.textContent = done >= MIN_TEST_WORDS
+      ? `${done} done`
+      : `${done} done · minimum ${MIN_TEST_WORDS}`;
+  }
+  if (progressHint) {
+    progressHint.textContent = done >= MIN_TEST_WORDS
+      ? "Minimum reached, keep going as long as you like"
+      : `Please swipe at least ${MIN_TEST_WORDS} words. More is better.`;
+    progressHint.classList.toggle("ready", done >= MIN_TEST_WORDS);
+  }
+  if (finishBtn) {
+    finishBtn.classList.toggle("ready", done >= MIN_TEST_WORDS);
+    finishBtn.textContent = done >= MIN_TEST_WORDS ? "Finish" : "Finish";
+  }
+}
+
 async function postLogWithRetry(entry) {
+  const pending = { entry, uploaded: false };
+  unsentLogs.push(pending);
   for (let attempt = 0; attempt < LOG_RETRY_ATTEMPTS; attempt++) {
     try {
       const res = await fetch(`${BACKEND_BASE}/log`, {
@@ -136,7 +183,10 @@ async function postLogWithRetry(entry) {
         headers: BACKEND_HEADERS,
         body: JSON.stringify(entry)
       });
-      if (res.ok) return true;
+      if (res.ok) {
+        pending.uploaded = true;
+        return true;
+      }
     } catch {
       // Retry below; localStorage already has this word
     }
@@ -150,46 +200,45 @@ async function postLogWithRetry(entry) {
   return false;
 }
 
+function flushPendingLogs() {
+  persistLocalSession();
+  unsentLogs.forEach((pending) => {
+    if (pending.uploaded) return;
+    try {
+      fetch(`${BACKEND_BASE}/log`, {
+        method: "POST",
+        headers: BACKEND_HEADERS,
+        body: JSON.stringify(pending.entry),
+        keepalive: true
+      }).catch(() => {});
+    } catch {
+      // Page is closing; localStorage already has the swipe
+    }
+  });
+}
+
 testerBadge.textContent = testerName;
 testerNamePreview.textContent = testerName;
 
-function shuffle(arr) {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-async function loadTestQueue() {
-  let practice = [...FALLBACK_PRACTICE];
-  let words = [...FALLBACK_WORDS];
-  let sentences = [];
-
-  try {
-    const res = await fetch("test_words.txt");
-    if (res.ok) {
-      const text = await res.text();
-      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      const singleWords = lines.filter((l) => !l.includes(" "));
-      const multiWords = lines.filter((l) => l.includes(" "));
-      if (singleWords.length >= 3) {
-        practice = singleWords.slice(0, 3);
-        words = singleWords.slice(3, 63);
-      }
-      sentences = multiWords;
-    }
-  } catch {
-    // Use fallback words if test_words.txt is not present
-  }
-
-  const queue = [
-    ...practice.map((w) => ({ text: w, isPractice: true, type: "word" })),
-    ...words.map((w) => ({ text: w, isPractice: false, type: "word" })),
-    ...sentences.map((s) => ({ text: s, isPractice: false, type: "sentence" }))
+function loadTestQueue() {
+  const practice = [...FALLBACK_PRACTICE];
+  const words = [...FALLBACK_WORDS];
+  return [
+    ...practice.map((w) => ({
+      text: w,
+      isPractice: true,
+      type: "word",
+      testPosition: null,
+      block: null
+    })),
+    ...words.map((w, idx) => ({
+      text: w,
+      isPractice: false,
+      type: "word",
+      testPosition: idx + 1,
+      block: Math.ceil((idx + 1) / BLOCK_SIZE)
+    }))
   ];
-  return queue;
 }
 
 function buildKeyboard() {
@@ -308,7 +357,7 @@ function handleActionKey(key) {
 }
 
 function submitCurrentWord() {
-  if (submitting) return;
+  if (submitting || sessionEnded) return;
   const item = testQueue[currentIdx];
   if (!item) return;
   submitting = true;
@@ -331,7 +380,10 @@ function submitCurrentWord() {
     timeMs,
     swipePath: swipePath.map((p) => ({ x: p.x, y: p.y, t: p.t })),
     keyboardWidth: Math.round(rect.width),
-    keyboardHeight: Math.round(rect.height)
+    keyboardHeight: Math.round(rect.height),
+    wordlist_version: WORDLIST_VERSION,
+    testPosition: item.testPosition,
+    block: item.block
   };
   results.push(entry);
   persistLocalSession();
@@ -353,10 +405,12 @@ function loadCurrentItem() {
   wordStartTime = null;
   targetEl.textContent = item.text;
   phaseLabel.textContent = `Word-${currentIdx + 1}`;
-  progressBadge.textContent = `${currentIdx + 1} / ${testQueue.length}`;
+  updateProgressUi();
 }
 
 async function showEndScreen() {
+  if (sessionEnded) return;
+  sessionEnded = true;
   testScreen.classList.add("hidden");
   endScreen.classList.remove("hidden");
   progressBadge.textContent = "Done";
@@ -380,20 +434,46 @@ async function showEndScreen() {
   }
 }
 
+function requestFinish() {
+  if (sessionEnded) return;
+  if (testWordsDone() >= MIN_TEST_WORDS) {
+    showEndScreen();
+    return;
+  }
+  finishPrompted = true;
+  if (finishHint) {
+    finishHint.classList.remove("hidden");
+    finishHint.textContent = `Please swipe at least ${MIN_TEST_WORDS} words. ${MIN_TEST_WORDS} is the goal, and more is better.`;
+  }
+  if (leaveAnywayBtn) leaveAnywayBtn.classList.remove("hidden");
+}
+
 document.getElementById("startTestBtn").addEventListener("click", async () => {
   await checkServerStatus();
-  testQueue = await loadTestQueue();
+  testQueue = loadTestQueue();
   currentIdx = 0;
   results = [];
   pendingLogs = [];
+  unsentLogs = [];
   failedLogCount = 0;
+  finishPrompted = false;
+  sessionEnded = false;
   persistLocalSession();
 
   startScreen.classList.add("hidden");
   testScreen.classList.remove("hidden");
+  if (finishHint) finishHint.classList.add("hidden");
+  if (leaveAnywayBtn) leaveAnywayBtn.classList.add("hidden");
   buildKeyboard();
   loadCurrentItem();
 });
+
+if (finishBtn) {
+  finishBtn.addEventListener("click", requestFinish);
+}
+if (leaveAnywayBtn) {
+  leaveAnywayBtn.addEventListener("click", () => showEndScreen());
+}
 
 document.getElementById("downloadJsonBtn").addEventListener("click", () => {
   const payload = { profile, results };
@@ -404,6 +484,11 @@ document.getElementById("downloadJsonBtn").addEventListener("click", () => {
   a.download = `${profile.recordId || profile.testerName}-${Date.now()}.json`;
   a.click();
   URL.revokeObjectURL(url);
+});
+
+window.addEventListener("pagehide", flushPendingLogs);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") flushPendingLogs();
 });
 
 checkServerStatus();
