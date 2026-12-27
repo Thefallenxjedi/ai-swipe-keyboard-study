@@ -5,6 +5,7 @@
     "sessionId": "sess_1798256306731",
     "model": null,
     "mode": "collect",
+    "letters32_method": "32 equidistant points, nearest key centre (CHI 2025)",
     "rawDatasetId": "user-timc4lfi_Tester-4093",
     "datasetId": "user-timc4lfi_Tester-4093"
   },
@@ -723,7 +724,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.640388
+      "server_time": 1798259773.640388,
+      "letters32": "hhggffreeeerrgghhhjnmmlllllllooo"
     },
     {
       "testerName": "Tester-4093",
@@ -1454,7 +1456,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6407578
+      "server_time": 1798259773.6407578,
+      "letters32": "weerghhjkooiuytrrttyjjkllkjbgfdd"
     },
     {
       "testerName": "Tester-4093",
@@ -1985,7 +1988,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.640895
+      "server_time": 1798259773.640895,
+      "letters32": "ssswwwweerttyuuiioopookjjhgffree"
     },
     {
       "testerName": "Tester-4093",
@@ -2186,7 +2190,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6409805
+      "server_time": 1798259773.6409805,
+      "letters32": "tttttttygggghhhhggggfffffrreeeee"
     },
     {
       "testerName": "Tester-4093",
@@ -2587,7 +2592,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6410255
+      "server_time": 1798259773.6410255,
+      "letters32": "qqweerttyuuiiijjhhbvvvccvvbbnnkk"
     },
     {
       "testerName": "Tester-4093",
@@ -3213,7 +3219,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6410987
+      "server_time": 1798259773.6410987,
+      "letters32": "bvvggtrrtyyuioiuuytrewwwddfgvbnn"
     },
     {
       "testerName": "Tester-4093",
@@ -3439,7 +3446,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6411917
+      "server_time": 1798259773.6411917,
+      "letters32": "ffgghhhuiiooooiiiuhhhhggvvcccxxx"
     },
     {
       "testerName": "Tester-4093",
@@ -3885,7 +3893,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6412458
+      "server_time": 1798259773.6412458,
+      "letters32": "jjuuuuiikkkmmmllpplkjjbbvcxxzzsa"
     },
     {
       "testerName": "Tester-4093",
@@ -4166,7 +4175,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6413195
+      "server_time": 1798259773.6413195,
+      "letters32": "oooiijjjjhbbbbvvccccxxdddsseerrr"
     },
     {
       "testerName": "Tester-4093",
@@ -4477,7 +4487,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6413734
+      "server_time": 1798259773.6413734,
+      "letters32": "llkjjhhggcxxssaaaazzzzxxxfffgyyy"
     },
     {
       "testerName": "Tester-4093",
@@ -4723,7 +4734,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6414287
+      "server_time": 1798259773.6414287,
+      "letters32": "ddfffgghhhjjiiooooooiiiuuuhhhggg"
     },
     {
       "testerName": "Tester-4093",
@@ -5144,7 +5156,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6414776
+      "server_time": 1798259773.6414776,
+      "letters32": "mmmklooooijjjbbnjjioooollkjhgfdw"
     },
     {
       "testerName": "Tester-4093",
@@ -5845,7 +5858,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.641544
+      "server_time": 1798259773.641544,
+      "letters32": "kjhfdewrtyyhhbbnkkoiugfsaaserrds"
     },
     {
       "testerName": "Tester-4093",
@@ -6171,7 +6185,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6416345
+      "server_time": 1798259773.6416345,
+      "letters32": "sssdddfrtttyyuuuyyyggffdddfffgyy"
     },
     {
       "testerName": "Tester-4093",
@@ -6517,7 +6532,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.641707
+      "server_time": 1798259773.641707,
+      "letters32": "mmmkkkoooiijjhhgfdssseerttyhjkkl"
     },
     {
       "testerName": "Tester-4093",
@@ -6978,7 +6994,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6417644
+      "server_time": 1798259773.6417644,
+      "letters32": "pooiuytreeeddfghuiijhhvvcccffftt"
     },
     {
       "testerName": "Tester-4093",
@@ -7354,7 +7371,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6418314
+      "server_time": 1798259773.6418314,
+      "letters32": "asdxxxxxxxxdddrrreeeerfffgvvbbnn"
     },
     {
       "testerName": "Tester-4093",
@@ -7735,7 +7753,8 @@
       "mode": "collect",
       "recordId": "user-timc4lfi_Tester-4093",
       "source": "uploaded_json",
-      "server_time": 1798259773.6418905
+      "server_time": 1798259773.6418905,
+      "letters32": "fgghuiiiiiijjjnnnnnbbbbggffreerr"
     }
   ],
   "score": {

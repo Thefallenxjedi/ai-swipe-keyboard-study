@@ -5,6 +5,7 @@
     "sessionId": "sess_1798356719444",
     "model": null,
     "mode": "collect",
+    "letters32_method": "32 equidistant points, nearest key centre (CHI 2025)",
     "rawDatasetId": "user-jbu4a7so_Tester-9575",
     "datasetId": "user-jbu4a7so_Tester-9575"
   },
@@ -420,7 +421,8 @@
       "swiped_before": true,
       "testPosition": null,
       "block": null,
-      "server_time": 1798356737.9491742
+      "server_time": 1798356737.9491742,
+      "letters32": "hhhggffrreedffgghhhjjkkllllllooo"
     },
     {
       "testerName": "Tester-9575",
@@ -1143,7 +1145,8 @@
       "swiped_before": true,
       "testPosition": null,
       "block": null,
-      "server_time": 1798356740.4123685
+      "server_time": 1798356740.4123685,
+      "letters32": "werfghjjkoiuuytrrfghjkklmmnbgfdd"
     },
     {
       "testerName": "Tester-9575",
@@ -1636,7 +1639,8 @@
       "swiped_before": true,
       "testPosition": null,
       "block": null,
-      "server_time": 1798356742.3677213
+      "server_time": 1798356742.3677213,
+      "letters32": "ssdddfftttttrreeessaaaassdddrrrt"
     },
     {
       "testerName": "Tester-9575",
@@ -2109,7 +2113,8 @@
       "swiped_before": true,
       "testPosition": 1,
       "block": 1,
-      "server_time": 1798356744.351097
+      "server_time": 1798356744.351097,
+      "letters32": "wwssdddffvvbhhggffddssaassddffft"
     },
     {
       "testerName": "Tester-9575",
@@ -2397,7 +2402,8 @@
       "swiped_before": true,
       "testPosition": 2,
       "block": 1,
-      "server_time": 1798356745.8786228
+      "server_time": 1798356745.8786228,
+      "letters32": "yyyyuuujjjjjkkkkkklooooooiiiiuuu"
     },
     {
       "testerName": "Tester-9575",
@@ -3315,7 +3321,8 @@
       "swiped_before": true,
       "testPosition": 3,
       "block": 1,
-      "server_time": 1798356748.8919864
+      "server_time": 1798356748.8919864,
+      "letters32": "tyhjkokkmmmmmkkkuytrtyuioiuytrew"
     },
     {
       "testerName": "Tester-9575",
@@ -4173,7 +4180,8 @@
       "swiped_before": true,
       "testPosition": 4,
       "block": 1,
-      "server_time": 1798356751.6044612
+      "server_time": 1798356751.6044612,
+      "letters32": "weffghjkoiiuytrrffghjkjjhytreedd"
     },
     {
       "testerName": "Tester-9575",
@@ -4376,7 +4384,8 @@
       "swiped_before": true,
       "testPosition": 5,
       "block": 1,
-      "server_time": 1798356753.018116
+      "server_time": 1798356753.018116,
+      "letters32": "iiiuuuuuyyyyggggffffddddddssssss"
     },
     {
       "testerName": "Tester-9575",
@@ -4774,7 +4783,8 @@
       "swiped_before": true,
       "testPosition": 6,
       "block": 1,
-      "server_time": 1798356754.7504535
+      "server_time": 1798356754.7504535,
+      "letters32": "gghhjjkkllkkjjhhggffddsssaaaassd"
     },
     {
       "testerName": "Tester-9575",
@@ -5547,7 +5557,8 @@
       "swiped_before": true,
       "testPosition": 7,
       "block": 1,
-      "server_time": 1798356757.2919838
+      "server_time": 1798356757.2919838,
+      "letters32": "mmkkkiuytrrthjjnnnnjjuijjnnnnbbv"
     },
     {
       "testerName": "Tester-9575",
@@ -5885,7 +5896,8 @@
       "swiped_before": true,
       "testPosition": 8,
       "block": 1,
-      "server_time": 1798356758.8498464
+      "server_time": 1798356758.8498464,
+      "letters32": "ffgghhjjkkkooooiiiuuhhggggvcccxx"
     },
     {
       "testerName": "Tester-9575",
@@ -6158,7 +6170,8 @@
       "swiped_before": true,
       "testPosition": 9,
       "block": 1,
-      "server_time": 1798356760.7391865
+      "server_time": 1798356760.7391865,
+      "letters32": "ccxxxxzssaaaaszxxxffgghhjnnmklll"
     },
     {
       "testerName": "Tester-9575",
@@ -6981,7 +6994,8 @@
       "swiped_before": true,
       "testPosition": 10,
       "block": 1,
-      "server_time": 1798356763.545221
+      "server_time": 1798356763.545221,
+      "letters32": "wwaassdfghjkiuyyyhjjiiijjnnnbbvg"
     },
     {
       "testerName": "Tester-9575",
@@ -7279,7 +7293,8 @@
       "swiped_before": true,
       "testPosition": 11,
       "block": 1,
-      "server_time": 1798356765.39808
+      "server_time": 1798356765.39808,
+      "letters32": "tttggghhhjjjjiiiuuyyytttffddddss"
     },
     {
       "testerName": "Tester-9575",
@@ -7487,7 +7502,8 @@
       "swiped_before": true,
       "testPosition": 12,
       "block": 1,
-      "server_time": 1798356768.8635354
+      "server_time": 1798356768.8635354,
+      "letters32": "aaaassssssddddddddrrrrrrrreeeeee"
     },
     {
       "testerName": "Tester-9575",
@@ -8695,7 +8711,8 @@
       "swiped_before": true,
       "testPosition": 13,
       "block": 1,
-      "server_time": 1798356772.486356
+      "server_time": 1798356772.486356,
+      "letters32": "eedxcvjkojyreryhhnnvfddfhjhvccde"
     },
     {
       "testerName": "Tester-9575",
@@ -9333,7 +9350,8 @@
       "swiped_before": true,
       "testPosition": 14,
       "block": 1,
-      "server_time": 1798356774.7953868
+      "server_time": 1798356774.7953868,
+      "letters32": "pplllmmnbvfdssasdffgbnnnbbvgffre"
     },
     {
       "testerName": "Tester-9575",
@@ -9606,7 +9624,8 @@
       "swiped_before": true,
       "testPosition": 15,
       "block": 1,
-      "server_time": 1798356776.2238204
+      "server_time": 1798356776.2238204,
+      "letters32": "mmmmmmkkkkkkooooooooookkkkkkmmmm"
     },
     {
       "testerName": "Tester-9575",
@@ -10114,7 +10133,8 @@
       "swiped_before": true,
       "testPosition": 16,
       "block": 1,
-      "server_time": 1798356778.3488688
+      "server_time": 1798356778.3488688,
+      "letters32": "ccxxzzaazzddffftttffffcccccvvvhh"
     },
     {
       "testerName": "Tester-9575",
@@ -11302,7 +11322,8 @@
       "swiped_before": true,
       "testPosition": 17,
       "block": 1,
-      "server_time": 1798356781.976924
+      "server_time": 1798356781.976924,
+      "letters32": "asfghbvcxasfghuklkhgdssxvbnmkiut"
     },
     {
       "testerName": "Tester-9575",
@@ -11895,7 +11916,8 @@
       "swiped_before": true,
       "testPosition": 18,
       "block": 1,
-      "server_time": 1798356788.8946354
+      "server_time": 1798356788.8946354,
+      "letters32": "ttghhytfdsaasxccvbnnmmkkjhgffdsa"
     },
     {
       "testerName": "Tester-9575",
@@ -12168,7 +12190,8 @@
       "swiped_before": true,
       "testPosition": 19,
       "block": 1,
-      "server_time": 1798356790.8153145
+      "server_time": 1798356790.8153145,
+      "letters32": "hhhggggggffrrrrreeesddddffffgggg"
     },
     {
       "testerName": "Tester-9575",
@@ -12916,7 +12939,8 @@
       "swiped_before": true,
       "testPosition": 20,
       "block": 1,
-      "server_time": 1798356793.5453382
+      "server_time": 1798356793.5453382,
+      "letters32": "reewqwssdffgyuyytrreewsssssddfft"
     },
     {
       "testerName": "Tester-9575",
@@ -13499,7 +13523,8 @@
       "swiped_before": true,
       "testPosition": 21,
       "block": 2,
-      "server_time": 1798356795.7858918
+      "server_time": 1798356795.7858918,
+      "letters32": "gffdssaaassdffggbbvvvvvvccffddde"
     }
   ],
   "score": {

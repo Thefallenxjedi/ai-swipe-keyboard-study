@@ -5,6 +5,7 @@
     "sessionId": "sess_1798357117830",
     "model": null,
     "mode": "collect",
+    "letters32_method": "32 equidistant points, nearest key centre (CHI 2025)",
     "rawDatasetId": "user-timc4lfi_Tester-7606",
     "datasetId": "user-timc4lfi_Tester-7606"
   },
@@ -610,7 +611,8 @@
       "swiped_before": true,
       "testPosition": null,
       "block": null,
-      "server_time": 1798357229.0191846
+      "server_time": 1798357229.0191846,
+      "letters32": "hhgfffdeeeerrttyyhjkkllllllloooo"
     },
     {
       "testerName": "Tester-7606",
@@ -1283,7 +1285,8 @@
       "swiped_before": true,
       "testPosition": null,
       "block": null,
-      "server_time": 1798357232.6162443
+      "server_time": 1798357232.6162443,
+      "letters32": "wertyhjioiuytrrtyhjjklllkjhbvcdd"
     },
     {
       "testerName": "Tester-7606",
@@ -1676,7 +1679,8 @@
       "swiped_before": true,
       "testPosition": null,
       "block": null,
-      "server_time": 1798357235.3292205
+      "server_time": 1798357235.3292205,
+      "letters32": "sssddrrrtttrrreesssaaaassserrrtt"
     },
     {
       "testerName": "Tester-7606",
@@ -2064,7 +2068,8 @@
       "swiped_before": true,
       "testPosition": 1,
       "block": 1,
-      "server_time": 1798357237.8995333
+      "server_time": 1798357237.8995333,
+      "letters32": "wwesddffgghhggffddzzaaaassddrttt"
     },
     {
       "testerName": "Tester-7606",
@@ -2257,7 +2262,8 @@
       "swiped_before": true,
       "testPosition": 2,
       "block": 1,
-      "server_time": 1798357239.686006
+      "server_time": 1798357239.686006,
+      "letters32": "yyyuuuuuiiikoooooooooooooiiiiuuu"
     },
     {
       "testerName": "Tester-7606",
@@ -3255,7 +3261,8 @@
       "swiped_before": true,
       "testPosition": 3,
       "block": 1,
-      "server_time": 1798357244.9282885
+      "server_time": 1798357244.9282885,
+      "letters32": "tyiooookkmmmkkoouytrtryuioiuyrew"
     },
     {
       "testerName": "Tester-7606",
@@ -3803,7 +3810,8 @@
       "swiped_before": true,
       "testPosition": 4,
       "block": 1,
-      "server_time": 1798357247.9460444
+      "server_time": 1798357247.9460444,
+      "letters32": "wertyuiooiuytrrtyhjkkjhgfdeeeddd"
     },
     {
       "testerName": "Tester-7606",
@@ -3966,7 +3974,8 @@
       "swiped_before": true,
       "testPosition": 5,
       "block": 1,
-      "server_time": 1798357250.9499886
+      "server_time": 1798357250.9499886,
+      "letters32": "iiiiuuuuuuhhhhgggggffffdddddssss"
     },
     {
       "testerName": "Tester-7606",
@@ -4279,7 +4288,8 @@
       "swiped_before": true,
       "testPosition": 6,
       "block": 1,
-      "server_time": 1798357253.1136928
+      "server_time": 1798357253.1136928,
+      "letters32": "gghjjkkllllkkjjhhggffddzsaaaassd"
     },
     {
       "testerName": "Tester-7606",
@@ -4772,7 +4782,8 @@
       "swiped_before": true,
       "testPosition": 7,
       "block": 1,
-      "server_time": 1798357258.36274
+      "server_time": 1798357258.36274,
+      "letters32": "mmkkooiuyrrtghbnnnnjkiiijjnnnbbg"
     },
     {
       "testerName": "Tester-7606",
@@ -5030,7 +5041,8 @@
       "swiped_before": true,
       "testPosition": 8,
       "block": 1,
-      "server_time": 1798357260.940536
+      "server_time": 1798357260.940536,
+      "letters32": "ffgghhjjjkkooooiijjjhhhbvvvcccxx"
     },
     {
       "testerName": "Tester-7606",
@@ -5403,7 +5415,8 @@
       "swiped_before": true,
       "testPosition": 9,
       "block": 1,
-      "server_time": 1798357267.8995833
+      "server_time": 1798357267.8995833,
+      "letters32": "ccxxzzsaaaaassddfgghhjjkklllllll"
     },
     {
       "testerName": "Tester-7606",
@@ -5866,7 +5879,8 @@
       "swiped_before": true,
       "testPosition": 10,
       "block": 1,
-      "server_time": 1798357270.6661494
+      "server_time": 1798357270.6661494,
+      "letters32": "wwaaasdffghuiiuytyuiiijjjnnnnbbg"
     },
     {
       "testerName": "Tester-7606",
@@ -6084,7 +6098,8 @@
       "swiped_before": true,
       "testPosition": 11,
       "block": 1,
-      "server_time": 1798357272.384186
+      "server_time": 1798357272.384186,
+      "letters32": "ttyyyhhhhjjjiiiiiiuuyyyggffdddss"
     },
     {
       "testerName": "Tester-7606",
@@ -6277,7 +6292,8 @@
       "swiped_before": true,
       "testPosition": 12,
       "block": 1,
-      "server_time": 1798357273.7811038
+      "server_time": 1798357273.7811038,
+      "letters32": "aaaaaassssssssddddrrrrrrrrreeeee"
     },
     {
       "testerName": "Tester-7606",
@@ -7115,7 +7131,8 @@
       "swiped_before": true,
       "testPosition": 13,
       "block": 1,
-      "server_time": 1798357277.8712578
+      "server_time": 1798357277.8712578,
+      "letters32": "eesxcvjkpiyfsrfvbnbcsdfyiihbvfde"
     },
     {
       "testerName": "Tester-7606",
@@ -7513,7 +7530,8 @@
       "swiped_before": true,
       "testPosition": 14,
       "block": 1,
-      "server_time": 1798357280.7040162
+      "server_time": 1798357280.7040162,
+      "letters32": "ppllkjjhgcxzzaaazzxcvbnnbvgffdee"
     },
     {
       "testerName": "Tester-7606",
@@ -7706,7 +7724,8 @@
       "swiped_before": true,
       "testPosition": 15,
       "block": 1,
-      "server_time": 1798357282.3900836
+      "server_time": 1798357282.3900836,
+      "letters32": "mmmmmkkkkkiioooooooiiikkkkkmmmmm"
     },
     {
       "testerName": "Tester-7606",
@@ -8069,7 +8088,8 @@
       "swiped_before": true,
       "testPosition": 16,
       "block": 1,
-      "server_time": 1798357284.6217072
+      "server_time": 1798357284.6217072,
+      "letters32": "ccxxxssaaassderrttttffffccccvvbh"
     },
     {
       "testerName": "Tester-7606",
@@ -8982,7 +9002,8 @@
       "swiped_before": true,
       "testPosition": 17,
       "block": 1,
-      "server_time": 1798357289.2262776
+      "server_time": 1798357289.2262776,
+      "letters32": "asfvbcxasdguiolkjgdaaxcvbnmljgre"
     },
     {
       "testerName": "Tester-7606",
@@ -9420,7 +9441,8 @@
       "swiped_before": true,
       "testPosition": 18,
       "block": 1,
-      "server_time": 1798357291.6588233
+      "server_time": 1798357291.6588233,
+      "letters32": "ttghjhgfdsaassdcvvbnmmmkkjhgfdds"
     },
     {
       "testerName": "Tester-7606",
@@ -9673,7 +9695,8 @@
       "swiped_before": true,
       "testPosition": 19,
       "block": 1,
-      "server_time": 1798357293.4684017
+      "server_time": 1798357293.4684017,
+      "letters32": "hhhhhggggffffdreeeeerrrffffggyyy"
     },
     {
       "testerName": "Tester-7606",
@@ -10171,7 +10194,8 @@
       "swiped_before": true,
       "testPosition": 20,
       "block": 1,
-      "server_time": 1798357296.8709698
+      "server_time": 1798357296.8709698,
+      "letters32": "rrewwqwwerrttyuuyttrreewsssddrrt"
     },
     {
       "testerName": "Tester-7606",
@@ -10479,7 +10503,8 @@
       "swiped_before": true,
       "testPosition": 21,
       "block": 2,
-      "server_time": 1798357298.3916671
+      "server_time": 1798357298.3916671,
+      "letters32": "hhggfddsaaaazxxcccvvvvvvccdddsew"
     },
     {
       "testerName": "Tester-7606",
@@ -10642,7 +10667,8 @@
       "swiped_before": true,
       "testPosition": 22,
       "block": 2,
-      "server_time": 1798357300.112632
+      "server_time": 1798357300.112632,
+      "letters32": "ttttyyyyyhhhhhhhhggggffffdrreeee"
     },
     {
       "testerName": "Tester-7606",
@@ -11670,7 +11696,8 @@
       "swiped_before": true,
       "testPosition": 23,
       "block": 2,
-      "server_time": 1798357305.4666185
+      "server_time": 1798357305.4666185,
+      "letters32": "sseedfvbnnbcdsdghiiytyiuhbbvcdde"
     },
     {
       "testerName": "Tester-7606",
@@ -12378,7 +12405,8 @@
       "swiped_before": true,
       "testPosition": 24,
       "block": 2,
-      "server_time": 1798357309.0587344
+      "server_time": 1798357309.0587344,
+      "letters32": "hgfdsasdfhjklpplpoiuyreeryuujjnn"
     },
     {
       "testerName": "Tester-7606",
@@ -12526,7 +12554,8 @@
       "swiped_before": true,
       "testPosition": 25,
       "block": 2,
-      "server_time": 1798357312.9605901
+      "server_time": 1798357312.9605901,
+      "letters32": "iiiiijjjjjjjjnnnnnnnnnnmmmmmkkkk"
     },
     {
       "testerName": "Tester-7606",
@@ -13034,7 +13063,8 @@
       "swiped_before": true,
       "testPosition": 26,
       "block": 2,
-      "server_time": 1798357315.6884036
+      "server_time": 1798357315.6884036,
+      "letters32": "aaasssxxccvggffffrrreeeeeeeddddd"
     },
     {
       "testerName": "Tester-7606",
@@ -13607,7 +13637,8 @@
       "swiped_before": true,
       "testPosition": 27,
       "block": 2,
-      "server_time": 1798357318.4989798
+      "server_time": 1798357318.4989798,
+      "letters32": "poiuhgdsssdfgyuiijjhbnmmlljuytre"
     },
     {
       "testerName": "Tester-7606",
@@ -13835,7 +13866,8 @@
       "swiped_before": true,
       "testPosition": 28,
       "block": 2,
-      "server_time": 1798357320.0363927
+      "server_time": 1798357320.0363927,
+      "letters32": "mmmmnnnbbbvvvccxxdsssaaaaaasssdd"
     },
     {
       "testerName": "Tester-7606",
@@ -14178,7 +14210,8 @@
       "swiped_before": true,
       "testPosition": 29,
       "block": 2,
-      "server_time": 1798357322.309118
+      "server_time": 1798357322.309118,
+      "letters32": "weerttyuuioooiuuuiiollokjjhggfdd"
     },
     {
       "testerName": "Tester-7606",
@@ -14621,7 +14654,8 @@
       "swiped_before": true,
       "testPosition": 30,
       "block": 2,
-      "server_time": 1798357324.7977908
+      "server_time": 1798357324.7977908,
+      "letters32": "fddewedeeerfghjkllloiikknnnnbbvg"
     },
     {
       "testerName": "Tester-7606",
@@ -14864,7 +14898,8 @@
       "swiped_before": true,
       "testPosition": 31,
       "block": 2,
-      "server_time": 1798357326.4426289
+      "server_time": 1798357326.4426289,
+      "letters32": "wweeerrttyyyuuiiiuuyyyttttyyhhhh"
     },
     {
       "testerName": "Tester-7606",
@@ -15042,7 +15077,8 @@
       "swiped_before": true,
       "testPosition": 32,
       "block": 2,
-      "server_time": 1798357327.9859138
+      "server_time": 1798357327.9859138,
+      "letters32": "ccxxxxzsssaaaaasssdddfccvvvbbbnn"
     },
     {
       "testerName": "Tester-7606",
@@ -15635,7 +15671,8 @@
       "swiped_before": true,
       "testPosition": 33,
       "block": 2,
-      "server_time": 1798357330.9530609
+      "server_time": 1798357330.9530609,
+      "letters32": "poiutryuiokjnbnmllkjgfrertuijkmm"
     },
     {
       "testerName": "Tester-7606",
@@ -16098,7 +16135,8 @@
       "swiped_before": true,
       "testPosition": 34,
       "block": 2,
-      "server_time": 1798357333.3781521
+      "server_time": 1798357333.3781521,
+      "letters32": "ppllkjhgfdeerthhjnnnnbhggtttyuyy"
     },
     {
       "testerName": "Tester-7606",
@@ -16276,7 +16314,8 @@
       "swiped_before": true,
       "testPosition": 35,
       "block": 2,
-      "server_time": 1798357334.8750706
+      "server_time": 1798357334.8750706,
+      "letters32": "asssssssssaaaaaaaaaaaassssssssss"
     },
     {
       "testerName": "Tester-7606",
@@ -16604,7 +16643,8 @@
       "swiped_before": true,
       "testPosition": 36,
       "block": 2,
-      "server_time": 1798357336.7861497
+      "server_time": 1798357336.7861497,
+      "letters32": "aasddfghhjkkkkiiuijjjjnnnnnbbbgg"
     },
     {
       "testerName": "Tester-7606",
@@ -17022,7 +17062,8 @@
       "swiped_before": true,
       "testPosition": 37,
       "block": 2,
-      "server_time": 1798357339.227398
+      "server_time": 1798357339.227398,
+      "letters32": "hjjkooooolllooiijjhgfdsaaasddfty"
     },
     {
       "testerName": "Tester-7606",
@@ -17275,7 +17316,8 @@
       "swiped_before": true,
       "testPosition": 38,
       "block": 2,
-      "server_time": 1798357340.8190055
+      "server_time": 1798357340.8190055,
+      "letters32": "gghhjjjkoooooiioooiiuuuhggffdddd"
     },
     {
       "testerName": "Tester-7606",
@@ -17403,7 +17445,8 @@
       "swiped_before": true,
       "testPosition": 39,
       "block": 2,
-      "server_time": 1798357342.14353
+      "server_time": 1798357342.14353,
+      "letters32": "tttttyyyyyyyuuuuuuuiiiiiiooooooo"
     },
     {
       "testerName": "Tester-7606",
@@ -17881,7 +17924,8 @@
       "swiped_before": true,
       "testPosition": 40,
       "block": 2,
-      "server_time": 1798357344.7490785
+      "server_time": 1798357344.7490785,
+      "letters32": "cvbhjjiioiikjnnbvccxddeerfffvvbn"
     },
     {
       "testerName": "Tester-7606",
@@ -18109,7 +18153,8 @@
       "swiped_before": true,
       "testPosition": 41,
       "block": 3,
-      "server_time": 1798357346.5014896
+      "server_time": 1798357346.5014896,
+      "letters32": "tttyghhhhgggffdddssaaaassdddrrtt"
     },
     {
       "testerName": "Tester-7606",
@@ -18307,7 +18352,8 @@
       "swiped_before": true,
       "testPosition": 42,
       "block": 3,
-      "server_time": 1798357347.9733558
+      "server_time": 1798357347.9733558,
+      "letters32": "ggggggfffffddreeeeeeeeerrrrttttt"
     },
     {
       "testerName": "Tester-7606",
@@ -18955,7 +19001,8 @@
       "swiped_before": true,
       "testPosition": 43,
       "block": 3,
-      "server_time": 1798357351.3043864
+      "server_time": 1798357351.3043864,
+      "letters32": "ddeerfghiiijnnnnjkiiutrrtuioljyy"
     },
     {
       "testerName": "Tester-7606",
@@ -19328,7 +19375,8 @@
       "swiped_before": true,
       "testPosition": 44,
       "block": 3,
-      "server_time": 1798357353.935329
+      "server_time": 1798357353.935329,
+      "letters32": "ffghhjiiooiiuyytrtttggggffdeerrt"
     },
     {
       "testerName": "Tester-7606",
@@ -19436,7 +19484,8 @@
       "swiped_before": true,
       "testPosition": 45,
       "block": 3,
-      "server_time": 1798357355.6808252
+      "server_time": 1798357355.6808252,
+      "letters32": "wwwwwwwwwwweeeeeeeeeeeeeeeeeeeee"
     },
     {
       "testerName": "Tester-7606",
@@ -19799,7 +19848,8 @@
       "swiped_before": true,
       "testPosition": 46,
       "block": 3,
-      "server_time": 1798357358.627243
+      "server_time": 1798357358.627243,
+      "letters32": "ssdffgghhhuuiiiiioollllllkkjuuyy"
     },
     {
       "testerName": "Tester-7606",
@@ -20277,7 +20327,8 @@
       "swiped_before": true,
       "testPosition": 47,
       "block": 3,
-      "server_time": 1798357361.4593668
+      "server_time": 1798357361.4593668,
+      "letters32": "asddcvbnnnjhhyttghjjiiijjjnnnbvg"
     },
     {
       "testerName": "Tester-7606",
@@ -20490,7 +20541,8 @@
       "swiped_before": true,
       "testPosition": 48,
       "block": 3,
-      "server_time": 1798357363.0009973
+      "server_time": 1798357363.0009973,
+      "letters32": "fffggghhhjjjkkkllllllloooiiiuuuu"
     },
     {
       "testerName": "Tester-7606",
@@ -20818,7 +20870,8 @@
       "swiped_before": true,
       "testPosition": 49,
       "block": 3,
-      "server_time": 1798357365.2648041
+      "server_time": 1798357365.2648041,
+      "letters32": "bbbvvvffffddeeeerrrttttttrreeerr"
     },
     {
       "testerName": "Tester-7606",
@@ -21291,7 +21344,8 @@
       "swiped_before": true,
       "testPosition": 50,
       "block": 3,
-      "server_time": 1798357367.868329
+      "server_time": 1798357367.868329,
+      "letters32": "ytreewssssdrtttrertrfdssaasdftyy"
     }
   ],
   "score": {
