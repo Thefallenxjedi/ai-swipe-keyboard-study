@@ -287,7 +287,7 @@ function resizeCanvas() {
 function drawSwipeTrail() {
   ctx.clearRect(0, 0, swipeCanvas.width, swipeCanvas.height);
   if (swipePath.length < 2) return;
-  ctx.strokeStyle = "#38bdf8";
+  ctx.strokeStyle = "#0369a1";
   ctx.lineWidth = 4;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
@@ -452,22 +452,52 @@ function requestFinish() {
   if (leaveAnywayBtn) leaveAnywayBtn.classList.remove("hidden");
 }
 
+let screenHighlightTimer = null;
+
 function setSwipedBefore(answer) {
   swipedBefore = answer;
   profile.swiped_before = answer;
   const startBtn = document.getElementById("startTestBtn");
   const yesBtn = document.getElementById("swipedYesBtn");
   const noBtn = document.getElementById("swipedNoBtn");
+  const needMsg = document.getElementById("screenNeedAnswer");
   const yesMsg = document.getElementById("screenYesMsg");
   const noMsg = document.getElementById("screenNoMsg");
   const changedMindBtn = document.getElementById("changedMindBtn");
+  const questionEl = document.getElementById("screenQuestion");
 
   yesBtn.classList.toggle("selected", answer === true);
   noBtn.classList.toggle("selected", answer === false);
+  if (needMsg) needMsg.classList.add("hidden");
   yesMsg.classList.toggle("hidden", answer !== true);
   noMsg.classList.toggle("hidden", answer !== false);
   changedMindBtn.classList.toggle("hidden", answer !== false);
-  startBtn.disabled = answer !== true;
+  startBtn.classList.toggle("waiting", answer !== true);
+  if (questionEl) questionEl.classList.remove("highlight");
+}
+
+function promptForScreeningAnswer() {
+  const questionEl = document.getElementById("screenQuestion");
+  const needMsg = document.getElementById("screenNeedAnswer");
+  const noMsg = document.getElementById("screenNoMsg");
+
+  if (swipedBefore === false) {
+    if (needMsg) needMsg.classList.add("hidden");
+    if (noMsg) noMsg.classList.remove("hidden");
+  } else if (needMsg) {
+    needMsg.classList.remove("hidden");
+  }
+
+  if (questionEl) {
+    questionEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    questionEl.classList.remove("highlight");
+    void questionEl.offsetWidth;
+    questionEl.classList.add("highlight");
+    if (screenHighlightTimer) clearTimeout(screenHighlightTimer);
+    screenHighlightTimer = setTimeout(() => {
+      questionEl.classList.remove("highlight");
+    }, 1600);
+  }
 }
 
 document.getElementById("swipedYesBtn").addEventListener("click", () => setSwipedBefore(true));
@@ -475,7 +505,10 @@ document.getElementById("swipedNoBtn").addEventListener("click", () => setSwiped
 document.getElementById("changedMindBtn").addEventListener("click", () => setSwipedBefore(true));
 
 document.getElementById("startTestBtn").addEventListener("click", async () => {
-  if (swipedBefore !== true) return;
+  if (swipedBefore !== true) {
+    promptForScreeningAnswer();
+    return;
+  }
   await checkServerStatus();
   testQueue = loadTestQueue();
   currentIdx = 0;
@@ -517,6 +550,21 @@ window.addEventListener("pagehide", flushPendingLogs);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") flushPendingLogs();
 });
+
+function looksLikeDesktop() {
+  const noTouch = !("ontouchstart" in window) && navigator.maxTouchPoints === 0;
+  const wideFinePointer = window.matchMedia("(min-width: 900px) and (pointer: fine)").matches;
+  return noTouch || wideFinePointer;
+}
+
+function updateDesktopNotice() {
+  const notice = document.getElementById("desktopNotice");
+  if (!notice) return;
+  notice.classList.toggle("hidden", !looksLikeDesktop());
+}
+
+updateDesktopNotice();
+window.addEventListener("resize", updateDesktopNotice);
 
 checkServerStatus();
 setInterval(checkServerStatus, 5000);

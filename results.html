@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Study Results Dashboard</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <style>
-    body { overflow: auto; }
+    body { overflow: auto; background: var(--bg); color: var(--text); }
     .app { max-width: 820px; height: auto; min-height: 100dvh; padding: 16px; gap: 14px; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .row input[type="url"] { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: var(--bg); color: var(--text); user-select: text; }
+    .row input[type="url"] { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); user-select: text; }
     .row button, .file-lbl { padding: 10px 14px; border-radius: 8px; border: none; background: var(--key-action); color: #fff; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #334155; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); color: var(--text); }
     th { color: var(--muted); font-weight: 600; }
   </style>
 </head>
@@ -63,7 +63,7 @@
     <div class="card">
       <div class="label">Swipe Trail Visualizer</div>
       <div class="row" style="margin-bottom: 10px;">
-        <select id="swipeSelect" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: var(--bg); color: var(--text);">
+        <select id="swipeSelect" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text);">
           <option value="">Load data to inspect swipe trails...</option>
         </select>
         <button id="downloadPngBtn" type="button">Download PNG</button>

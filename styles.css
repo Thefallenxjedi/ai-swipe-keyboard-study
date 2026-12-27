@@ -1,14 +1,17 @@
 :root {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --key-bg: #334155;
-  --key-active: #475569;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --key-bg: #e8edf2;
+  --key-active: #d5dee8;
   --key-action: #1d4ed8;
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --correct: #4ade80;
-  --wrong: #f87171;
-  --accent: #38bdf8;
+  --text: #0f172a;
+  --muted: #475569;
+  --correct: #166534;
+  --wrong: #b91c1c;
+  --accent: #0369a1;
+  --border: #d0d7de;
+  --hint: #92400e;
+  --hint-bg: #fff7ed;
 }
 
 * {
@@ -26,6 +29,7 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow: hidden;
   touch-action: manipulation;
+  color-scheme: light;
 }
 
 .app {
@@ -34,6 +38,7 @@ html, body {
   height: 100dvh;
   max-width: 540px;
   margin: 0 auto;
+  background: var(--bg);
 }
 
 .hidden {
@@ -41,12 +46,23 @@ html, body {
 }
 
 .server-error {
-  background: #7f1d1d;
-  color: #fecaca;
+  background: #fee2e2;
+  color: #991b1b;
   font-size: 0.85rem;
   font-weight: 600;
   text-align: center;
   padding: 8px 12px;
+}
+
+.desktop-notice {
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #fdba74;
+  line-height: 1.35;
 }
 
 .topbar {
@@ -55,12 +71,13 @@ html, body {
   align-items: center;
   padding: 10px 14px;
   background: var(--surface);
-  border-bottom: 1px solid #334155;
+  border-bottom: 1px solid var(--border);
 }
 
 .brand {
   font-weight: 700;
   font-size: 1rem;
+  color: var(--text);
 }
 
 .stats {
@@ -78,22 +95,24 @@ html, body {
   letter-spacing: 0.02em;
   padding: 3px 8px;
   border-radius: 999px;
-  border: 1px solid #475569;
+  border: 1px solid var(--border);
   white-space: nowrap;
+  color: var(--muted);
+  background: #f8fafc;
 }
 
 .llm-status.live,
 .server-status.live {
-  color: #bbf7d0;
-  background: #14532d;
-  border-color: #166534;
+  color: #166534;
+  background: #dcfce7;
+  border-color: #86efac;
 }
 
 .llm-status.down,
 .server-status.down {
-  color: #fecaca;
-  background: #7f1d1d;
-  border-color: #991b1b;
+  color: #991b1b;
+  background: #fee2e2;
+  border-color: #fca5a5;
 }
 
 .icon-btn {
@@ -102,12 +121,13 @@ html, body {
   font-size: 1.1rem;
   cursor: pointer;
   padding: 4px;
+  color: var(--text);
 }
 
 .settings-panel {
-  background: #172033;
+  background: #f8fafc;
   padding: 10px 14px;
-  border-bottom: 1px solid #334155;
+  border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -123,8 +143,8 @@ html, body {
   flex: 1;
   padding: 8px;
   border-radius: 6px;
-  border: 1px solid #475569;
-  background: var(--bg);
+  border: 1px solid var(--border);
+  background: var(--surface);
   color: var(--text);
   user-select: text;
 }
@@ -151,16 +171,22 @@ html, body {
   overflow-y: auto;
 }
 
+#startScreen .desktop-notice {
+  margin: -16px -16px 12px;
+}
+
 .card {
   background: var(--surface);
   border-radius: 12px;
   padding: 14px;
-  border: 1px solid #334155;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .card h2 {
   margin: 0 0 6px;
   font-size: 1.25rem;
+  color: var(--text);
 }
 
 .muted {
@@ -185,8 +211,8 @@ html, body {
 .form-group select {
   padding: 10px;
   border-radius: 8px;
-  border: 1px solid #475569;
-  background: var(--bg);
+  border: 1px solid var(--border);
+  background: var(--surface);
   color: var(--text);
   font-size: 0.95rem;
   user-select: text;
@@ -205,9 +231,10 @@ html, body {
   margin-top: 6px;
 }
 
-.primary-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+.primary-btn:disabled,
+.primary-btn.waiting {
+  opacity: 0.5;
+  cursor: pointer;
 }
 
 .welcome-card {
@@ -235,12 +262,23 @@ html, body {
 
 .screen-question {
   margin: 4px 0 8px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  scroll-margin: 12px;
+}
+
+.screen-question.highlight {
+  border-color: var(--accent);
+  background: #e0f2fe;
+  box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.2);
 }
 
 .screen-q {
   margin: 0 0 10px;
   font-size: 0.95rem;
   font-weight: 600;
+  color: var(--text);
 }
 
 .screen-choices {
@@ -253,8 +291,8 @@ html, body {
   width: 100%;
   padding: 11px 12px;
   border-radius: 10px;
-  border: 1px solid #475569;
-  background: #334155;
+  border: 1px solid #94a3b8;
+  background: #f8fafc;
   color: var(--text);
   font-size: 0.95rem;
   font-weight: 600;
@@ -263,7 +301,8 @@ html, body {
 
 .choice-btn.selected {
   border-color: var(--accent);
-  background: #1e3a5f;
+  background: #e0f2fe;
+  color: #0c4a6e;
 }
 
 .screen-msg {
@@ -273,11 +312,50 @@ html, body {
 }
 
 .screen-msg.yes {
-  color: #bbf7d0;
+  color: #166534;
+  font-weight: 600;
 }
 
-.screen-msg.no {
-  color: #fde68a;
+.screen-msg.no,
+.screen-msg.need {
+  color: var(--hint);
+  font-weight: 600;
+}
+
+@media (max-width: 420px), (max-height: 740px) {
+  #startScreen {
+    padding: 10px;
+  }
+
+  #startScreen .desktop-notice {
+    margin: -10px -10px 10px;
+  }
+
+  .welcome-card {
+    margin-bottom: 8px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .card h2 {
+    font-size: 1.12rem;
+  }
+
+  .welcome-lead,
+  .welcome-list,
+  .muted {
+    font-size: 0.82rem;
+  }
+
+  .muted {
+    margin-bottom: 8px;
+  }
+
+  .choice-btn {
+    padding: 10px 12px;
+  }
 }
 
 .text-link {
@@ -300,7 +378,8 @@ html, body {
 }
 
 .progress-hint.ready {
-  color: #bbf7d0;
+  color: #166534;
+  font-weight: 600;
 }
 
 .finish-btn,
@@ -308,8 +387,8 @@ html, body {
   width: 100%;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid #475569;
-  background: #334155;
+  border: 1px solid #94a3b8;
+  background: #f8fafc;
   color: var(--text);
   font-size: 0.95rem;
   font-weight: 600;
@@ -320,12 +399,14 @@ html, body {
 .finish-btn.ready {
   background: var(--key-action);
   border-color: var(--key-action);
+  color: white;
 }
 
 .finish-hint {
   margin: 10px 0 0;
-  color: #fde68a;
+  color: var(--hint);
   font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .display-area {
@@ -352,6 +433,7 @@ html, body {
   line-height: 1.4;
   word-break: break-word;
   min-height: 1.8em;
+  color: var(--text);
 }
 
 .cursor {
@@ -368,9 +450,9 @@ html, body {
 }
 
 .keyboard-shell {
-  background: #0b1120;
+  background: #e8edf2;
   padding: 6px 4px 10px;
-  border-top: 1px solid #334155;
+  border-top: 1px solid var(--border);
 }
 
 .suggestion-bar {
@@ -383,7 +465,7 @@ html, body {
 .suggestion-chip {
   background: var(--surface);
   color: var(--text);
-  border: 1px solid #334155;
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 8px 6px;
   font-size: 0.95rem;
@@ -425,16 +507,17 @@ html, body {
 .key {
   flex: 1;
   height: 46px;
-  border: none;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
-  background: var(--key-bg);
+  background: #ffffff;
   color: var(--text);
   font-size: 1.05rem;
-  font-weight: 500;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
   touch-action: none;
+  box-shadow: 0 1px 0 #cbd5e1;
 }
 
 .key.wide {
@@ -450,6 +533,9 @@ html, body {
 
 .key.primary {
   background: var(--key-action);
+  border-color: var(--key-action);
+  color: white;
+  box-shadow: none;
 }
 
 .score-grid {
@@ -460,8 +546,8 @@ html, body {
 }
 
 .score-box {
-  background: var(--bg);
-  border: 1px solid #334155;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px;
   text-align: center;
