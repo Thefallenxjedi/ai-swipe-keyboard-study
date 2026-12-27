@@ -205,6 +205,41 @@ html, body {
   margin-top: 6px;
 }
 
+.progress-hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.progress-hint.ready {
+  color: #bbf7d0;
+}
+
+.finish-btn,
+.leave-btn {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #475569;
+  background: #334155;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.finish-btn.ready {
+  background: var(--key-action);
+  border-color: var(--key-action);
+}
+
+.finish-hint {
+  margin: 10px 0 0;
+  color: #fde68a;
+  font-size: 0.88rem;
+}
+
 .display-area {
   flex: 1;
   padding: 12px 14px;

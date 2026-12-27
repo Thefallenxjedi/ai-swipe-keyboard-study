@@ -22,6 +22,7 @@
       <div class="card">
         <h2>Welcome, <span id="testerNamePreview">Tester-0000</span></h2>
         <p class="muted">Your swipes are saved for a research study. No real names are collected. Scoring happens later.</p>
+        <p class="muted">Please swipe at least 20 words. More is better and helps our research.</p>
         <button id="startTestBtn" class="primary-btn" type="button">Start Test</button>
       </div>
     </section>
@@ -32,6 +33,10 @@
         <div class="card">
           <div class="label" id="phaseLabel">Word-1</div>
           <div id="targetText" class="target-text"></div>
+          <p class="progress-hint" id="progressHint">Please swipe at least 20 words. More is better.</p>
+          <button id="finishBtn" class="finish-btn" type="button">Finish</button>
+          <p class="finish-hint hidden" id="finishHint">Please swipe at least 20 words. 20 is the goal, and more is better.</p>
+          <button id="leaveAnywayBtn" class="leave-btn hidden" type="button">Leave anyway</button>
         </div>
       </main>
 
