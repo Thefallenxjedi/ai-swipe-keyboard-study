@@ -48,13 +48,10 @@ let profile = {
   modelName,
   recordId: "",
   wordlist_version: WORDLIST_VERSION,
-  swiped_before: null,
   phoneModel: "",
   hand: "Right",
   swipeFrequency: "Sometimes"
 };
-
-let swipedBefore = null;
 
 function makeRecordId() {
   const userPart = String(userId || "").replace(/_/g, "-");
@@ -385,7 +382,6 @@ function submitCurrentWord() {
     keyboardWidth: Math.round(rect.width),
     keyboardHeight: Math.round(rect.height),
     wordlist_version: WORDLIST_VERSION,
-    swiped_before: profile.swiped_before,
     testPosition: item.testPosition,
     block: item.block
   };
@@ -434,7 +430,7 @@ async function showEndScreen() {
   if (failedLogCount > 0) {
     summaryEl.textContent = `${n} ${wordLabel} saved on this device. Some could not be uploaded — please download your data and tell the organizer.`;
   } else {
-    summaryEl.textContent = `${n} ${wordLabel} saved. They will be scored later.`;
+    summaryEl.textContent = "Thank you so much! 🙏 Your swipes are saved and will help us build a better swipe keyboard.";
   }
 }
 
@@ -452,63 +448,7 @@ function requestFinish() {
   if (leaveAnywayBtn) leaveAnywayBtn.classList.remove("hidden");
 }
 
-let screenHighlightTimer = null;
-
-function setSwipedBefore(answer) {
-  swipedBefore = answer;
-  profile.swiped_before = answer;
-  const startBtn = document.getElementById("startTestBtn");
-  const yesBtn = document.getElementById("swipedYesBtn");
-  const noBtn = document.getElementById("swipedNoBtn");
-  const needMsg = document.getElementById("screenNeedAnswer");
-  const yesMsg = document.getElementById("screenYesMsg");
-  const noMsg = document.getElementById("screenNoMsg");
-  const changedMindBtn = document.getElementById("changedMindBtn");
-  const questionEl = document.getElementById("screenQuestion");
-
-  yesBtn.classList.toggle("selected", answer === true);
-  noBtn.classList.toggle("selected", answer === false);
-  if (needMsg) needMsg.classList.add("hidden");
-  yesMsg.classList.toggle("hidden", answer !== true);
-  noMsg.classList.toggle("hidden", answer !== false);
-  changedMindBtn.classList.toggle("hidden", answer !== false);
-  startBtn.classList.toggle("waiting", answer !== true);
-  if (questionEl) questionEl.classList.remove("highlight");
-}
-
-function promptForScreeningAnswer() {
-  const questionEl = document.getElementById("screenQuestion");
-  const needMsg = document.getElementById("screenNeedAnswer");
-  const noMsg = document.getElementById("screenNoMsg");
-
-  if (swipedBefore === false) {
-    if (needMsg) needMsg.classList.add("hidden");
-    if (noMsg) noMsg.classList.remove("hidden");
-  } else if (needMsg) {
-    needMsg.classList.remove("hidden");
-  }
-
-  if (questionEl) {
-    questionEl.scrollIntoView({ behavior: "smooth", block: "center" });
-    questionEl.classList.remove("highlight");
-    void questionEl.offsetWidth;
-    questionEl.classList.add("highlight");
-    if (screenHighlightTimer) clearTimeout(screenHighlightTimer);
-    screenHighlightTimer = setTimeout(() => {
-      questionEl.classList.remove("highlight");
-    }, 1600);
-  }
-}
-
-document.getElementById("swipedYesBtn").addEventListener("click", () => setSwipedBefore(true));
-document.getElementById("swipedNoBtn").addEventListener("click", () => setSwipedBefore(false));
-document.getElementById("changedMindBtn").addEventListener("click", () => setSwipedBefore(true));
-
 document.getElementById("startTestBtn").addEventListener("click", async () => {
-  if (swipedBefore !== true) {
-    promptForScreeningAnswer();
-    return;
-  }
   await checkServerStatus();
   testQueue = loadTestQueue();
   currentIdx = 0;
