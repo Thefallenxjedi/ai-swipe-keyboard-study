@@ -19,11 +19,33 @@
 
     <!-- 1. Tester Start Screen -->
     <section id="startScreen" class="screen">
+      <div class="card welcome-card">
+        <h2>Hey there, swipe champ 👋</h2>
+        <p class="welcome-lead">We're collecting real swipes to teach AI to read your messy finger squiggles. No pressure, every squiggle helps!</p>
+        <ul class="welcome-list">
+          <li>Nothing personal is collected: no name, no contacts, no messages. Just swipe shapes.</li>
+          <li>This is our own homemade keyboard, not your phone's keyboard, so it may feel a little different. Please bear with it 🙏</li>
+          <li>What to do: look at the word, then swipe it in one go. That's it.</li>
+        </ul>
+      </div>
+
       <div class="card">
         <h2>Welcome, <span id="testerNamePreview">Tester-0000</span></h2>
         <p class="muted">Your swipes are saved for a research study. No real names are collected. Scoring happens later.</p>
         <p class="muted">Please swipe at least 20 words. More is better and helps our research.</p>
-        <button id="startTestBtn" class="primary-btn" type="button">Start Test</button>
+
+        <div class="screen-question">
+          <p class="screen-q">Have you ever used swipe typing before (even once)?</p>
+          <div class="screen-choices">
+            <button id="swipedYesBtn" class="choice-btn" type="button">Yes, I've swiped before</button>
+            <button id="swipedNoBtn" class="choice-btn" type="button">No, never</button>
+          </div>
+          <p id="screenYesMsg" class="screen-msg yes hidden">You're good to go! 🚀</p>
+          <p id="screenNoMsg" class="screen-msg no hidden">Thanks for stopping by! This study needs people who have swiped at least once, so you can skip this one. Feel free to try swipe typing on your phone and come back 😊</p>
+          <button id="changedMindBtn" class="text-link hidden" type="button">Changed my mind, I have swiped before</button>
+        </div>
+
+        <button id="startTestBtn" class="primary-btn" type="button" disabled>Start Test</button>
       </div>
     </section>
 
