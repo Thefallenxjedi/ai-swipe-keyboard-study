@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AI Swipe Keyboard Study</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="app">
@@ -36,19 +36,7 @@
         <p class="muted">Your swipes are saved for a research study. No real names are collected. Scoring happens later.</p>
         <p class="muted">Please swipe at least 20 words. More is better and helps our research.</p>
 
-        <div id="screenQuestion" class="screen-question">
-          <p class="screen-q">Have you ever used swipe typing before (even once)?</p>
-          <div class="screen-choices">
-            <button id="swipedYesBtn" class="choice-btn" type="button">Yes, I've swiped before</button>
-            <button id="swipedNoBtn" class="choice-btn" type="button">No, never</button>
-          </div>
-          <p id="screenNeedAnswer" class="screen-msg need hidden">Please answer this question first.</p>
-          <p id="screenYesMsg" class="screen-msg yes hidden">You're good to go! 🚀</p>
-          <p id="screenNoMsg" class="screen-msg no hidden">Thanks for stopping by! This study needs people who have swiped at least once, so you can skip this one. Feel free to try swipe typing on your phone and come back 😊</p>
-          <button id="changedMindBtn" class="text-link hidden" type="button">Changed my mind, I have swiped before</button>
-        </div>
-
-        <button id="startTestBtn" class="primary-btn waiting" type="button">Start Test</button>
+        <button id="startTestBtn" class="primary-btn" type="button">Start Test</button>
       </div>
     </section>
 
@@ -78,12 +66,12 @@
       <div class="card">
         <h2>Study Complete!</h2>
         <p class="muted">Thank you for participating, <span id="endTesterName"></span>.</p>
-        <p class="muted" id="endSaveSummary">Your words were saved and will be scored later.</p>
+        <p class="muted" id="endSaveSummary">Thank you so much! 🙏 Your swipes are saved and will help us build a better swipe keyboard.</p>
         <button id="downloadJsonBtn" class="primary-btn" type="button">Download My Data (JSON)</button>
       </div>
     </section>
   </div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

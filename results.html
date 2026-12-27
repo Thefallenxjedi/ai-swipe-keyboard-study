@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Study Results Dashboard</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <style>
     body { overflow: auto; background: var(--bg); color: var(--text); }
     .app { max-width: 820px; height: auto; min-height: 100dvh; padding: 16px; gap: 14px; }
@@ -38,9 +38,9 @@
       <div class="score-box"><div class="score-val" id="mTesters">0</div><div class="score-lbl">Testers</div></div>
       <div class="score-box"><div class="score-val" id="mWords">0</div><div class="score-lbl">Words Saved</div></div>
       <div class="score-box"><div class="score-val" id="mAvg">0s</div><div class="score-lbl">Avg Time / Word</div></div>
-      <div class="score-box"><div class="score-val" id="mStatus">Later</div><div class="score-lbl">Scoring</div></div>
+      <div class="score-box"><div class="score-val" id="mStatus">Saved</div><div class="score-lbl">Status</div></div>
     </div>
-    <p class="muted" style="margin: 0;">Collected swipes are saved here and scored later. This page does not show a live model score.</p>
+    <p class="muted" style="margin: 0;">Thank you so much! 🙏 Your swipes are saved and will help us build a better swipe keyboard.</p>
 
     <div class="card">
       <div class="label">Per-Tester Breakdown</div>
@@ -238,7 +238,7 @@
       document.getElementById("mTesters").textContent = shown;
       document.getElementById("mWords").textContent = String(totalWords);
       document.getElementById("mAvg").textContent = totalWords ? `${(totalMs / totalWords / 1000).toFixed(1)}s` : "0s";
-      document.getElementById("mStatus").textContent = "Later";
+      document.getElementById("mStatus").textContent = "Saved";
       renderSwipeSelect(sessions);
     }
 
