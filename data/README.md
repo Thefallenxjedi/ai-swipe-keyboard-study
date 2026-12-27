@@ -1,7 +1,7 @@
 # Study data backup
 
-- Session files: 9
-- Last backup: 2026-12-27T11:14:48Z
+- Session files: 10
+- Last backup: 2026-12-27T12:00:17Z
 
 Kept files in `sessions/` are one JSON file per real tester, named `Tester-NNNN.json`.
 The original export content is unchanged, including swipe paths.
