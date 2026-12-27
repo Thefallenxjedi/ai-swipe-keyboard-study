@@ -205,6 +205,94 @@ html, body {
   margin-top: 6px;
 }
 
+.primary-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.welcome-card {
+  margin-bottom: 10px;
+}
+
+.welcome-lead {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.welcome-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.welcome-list li + li {
+  margin-top: 6px;
+}
+
+.screen-question {
+  margin: 4px 0 8px;
+}
+
+.screen-q {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.screen-choices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.choice-btn {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid #475569;
+  background: #334155;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choice-btn.selected {
+  border-color: var(--accent);
+  background: #1e3a5f;
+}
+
+.screen-msg {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.screen-msg.yes {
+  color: #bbf7d0;
+}
+
+.screen-msg.no {
+  color: #fde68a;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
 .progress-hint {
   margin: 10px 0 0;
   color: var(--muted);

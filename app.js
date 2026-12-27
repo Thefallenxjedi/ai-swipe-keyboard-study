@@ -48,10 +48,13 @@ let profile = {
   modelName,
   recordId: "",
   wordlist_version: WORDLIST_VERSION,
+  swiped_before: null,
   phoneModel: "",
   hand: "Right",
   swipeFrequency: "Sometimes"
 };
+
+let swipedBefore = null;
 
 function makeRecordId() {
   const userPart = String(userId || "").replace(/_/g, "-");
@@ -382,6 +385,7 @@ function submitCurrentWord() {
     keyboardWidth: Math.round(rect.width),
     keyboardHeight: Math.round(rect.height),
     wordlist_version: WORDLIST_VERSION,
+    swiped_before: profile.swiped_before,
     testPosition: item.testPosition,
     block: item.block
   };
@@ -448,7 +452,30 @@ function requestFinish() {
   if (leaveAnywayBtn) leaveAnywayBtn.classList.remove("hidden");
 }
 
+function setSwipedBefore(answer) {
+  swipedBefore = answer;
+  profile.swiped_before = answer;
+  const startBtn = document.getElementById("startTestBtn");
+  const yesBtn = document.getElementById("swipedYesBtn");
+  const noBtn = document.getElementById("swipedNoBtn");
+  const yesMsg = document.getElementById("screenYesMsg");
+  const noMsg = document.getElementById("screenNoMsg");
+  const changedMindBtn = document.getElementById("changedMindBtn");
+
+  yesBtn.classList.toggle("selected", answer === true);
+  noBtn.classList.toggle("selected", answer === false);
+  yesMsg.classList.toggle("hidden", answer !== true);
+  noMsg.classList.toggle("hidden", answer !== false);
+  changedMindBtn.classList.toggle("hidden", answer !== false);
+  startBtn.disabled = answer !== true;
+}
+
+document.getElementById("swipedYesBtn").addEventListener("click", () => setSwipedBefore(true));
+document.getElementById("swipedNoBtn").addEventListener("click", () => setSwipedBefore(false));
+document.getElementById("changedMindBtn").addEventListener("click", () => setSwipedBefore(true));
+
 document.getElementById("startTestBtn").addEventListener("click", async () => {
+  if (swipedBefore !== true) return;
   await checkServerStatus();
   testQueue = loadTestQueue();
   currentIdx = 0;
