@@ -414,7 +414,6 @@ async function showEndScreen() {
   testScreen.classList.add("hidden");
   endScreen.classList.remove("hidden");
   progressBadge.textContent = "Done";
-  document.getElementById("endTesterName").textContent = profile.testerName;
 
   const summaryEl = document.getElementById("endSaveSummary");
   const n = results.length;
@@ -428,7 +427,7 @@ async function showEndScreen() {
 
   if (!summaryEl) return;
   if (failedLogCount > 0) {
-    summaryEl.textContent = `${n} ${wordLabel} saved on this device. Some could not be uploaded — please download your data and tell the organizer.`;
+    summaryEl.textContent = "Some swipes could not be uploaded yet. Please keep this page open for a moment so we can retry.";
   } else {
     summaryEl.textContent = "Thank you so much! 🙏 Your swipes are saved and will help us build a better swipe keyboard.";
   }
@@ -474,17 +473,6 @@ if (finishBtn) {
 if (leaveAnywayBtn) {
   leaveAnywayBtn.addEventListener("click", () => showEndScreen());
 }
-
-document.getElementById("downloadJsonBtn").addEventListener("click", () => {
-  const payload = { profile, results };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `${profile.recordId || profile.testerName}-${Date.now()}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-});
 
 window.addEventListener("pagehide", flushPendingLogs);
 document.addEventListener("visibilitychange", () => {
