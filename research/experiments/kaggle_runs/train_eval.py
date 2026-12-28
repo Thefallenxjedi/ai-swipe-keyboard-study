@@ -246,7 +246,10 @@ def smoke_one(short_name, conf, token, device, train_pairs, log):
     pad_id = tokenizer.pad_token_id
     eos_id = tokenizer.eos_token_id
     collate = build_collate(tokenizer, is_enc_dec, pad_id, eos_id)
-    loader = DataLoader(PairDataset(train_pairs[: max(32, cfg.BATCH_SIZE)]), batch_size=min(8, cfg.BATCH_SIZE),
+    smoke_bs = min(8, cfg.BATCH_SIZE)
+    # Need >= 10 batches: old slice of 32 with bs=8 only yielded 4 steps and failed the check.
+    n_smoke = max(10 * smoke_bs, cfg.BATCH_SIZE)
+    loader = DataLoader(PairDataset(train_pairs[:n_smoke]), batch_size=smoke_bs,
                         shuffle=True, collate_fn=collate)
     model.train()
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=conf["lr"])
