@@ -120,6 +120,13 @@ function showServerError() {
   if (serverErrorBanner) serverErrorBanner.classList.remove("hidden");
 }
 
+function hideServerErrorIfCaughtUp() {
+  if (!serverErrorBanner) return;
+  if (unsentLogs.every((pending) => pending.uploaded)) {
+    serverErrorBanner.classList.add("hidden");
+  }
+}
+
 function setServerStatus(online) {
   if (!serverStatusEl) return;
   serverStatusEl.classList.toggle("live", online);
@@ -173,31 +180,69 @@ function updateProgressUi() {
   }
 }
 
+async function postLogEntry(pending) {
+  if (!pending || pending.uploaded) return pending ? pending.uploaded : false;
+  if (pending.sending) {
+    while (pending.sending && !pending.uploaded) {
+      await sleep(50);
+    }
+    return pending.uploaded;
+  }
+  pending.sending = true;
+  try {
+    const res = await fetch(`${BACKEND_BASE}/log`, {
+      method: "POST",
+      headers: BACKEND_HEADERS,
+      body: JSON.stringify(pending.entry)
+    });
+    if (res.ok) {
+      pending.uploaded = true;
+      hideServerErrorIfCaughtUp();
+      return true;
+    }
+  } catch {
+    // Keep the entry in unsentLogs for the background resend
+  } finally {
+    pending.sending = false;
+  }
+  return pending.uploaded;
+}
+
 async function postLogWithRetry(entry) {
-  const pending = { entry, uploaded: false };
+  const pending = { entry, uploaded: false, sending: false };
   unsentLogs.push(pending);
   for (let attempt = 0; attempt < LOG_RETRY_ATTEMPTS; attempt++) {
-    try {
-      const res = await fetch(`${BACKEND_BASE}/log`, {
-        method: "POST",
-        headers: BACKEND_HEADERS,
-        body: JSON.stringify(entry)
-      });
-      if (res.ok) {
-        pending.uploaded = true;
-        return true;
-      }
-    } catch {
-      // Retry below; localStorage already has this word
-    }
+    if (pending.uploaded) return true;
+    const ok = await postLogEntry(pending);
+    if (ok) return true;
     if (attempt < LOG_RETRY_ATTEMPTS - 1) {
       await sleep(400 * (attempt + 1));
     }
   }
+  if (pending.uploaded) return true;
   failedLogCount += 1;
   showServerError();
   persistLocalSession();
   return false;
+}
+
+async function resendUnsentLogs() {
+  const pending = unsentLogs.filter((item) => !item.uploaded);
+  await Promise.all(pending.map((item) => postLogEntry(item)));
+  hideServerErrorIfCaughtUp();
+  if (sessionEnded && unsentLogs.every((item) => item.uploaded)) {
+    const summaryEl = document.getElementById("endSaveSummary");
+    if (summaryEl) {
+      summaryEl.textContent = "Thank you so much! 🙏 Your swipes are saved and will help us build a better swipe keyboard.";
+    }
+  }
+}
+
+async function resendUnsentLogsBeforeFinish() {
+  await Promise.race([
+    resendUnsentLogs(),
+    sleep(5000)
+  ]);
 }
 
 function flushPendingLogs() {
@@ -423,10 +468,11 @@ async function showEndScreen() {
   }
 
   await Promise.all(pendingLogs);
+  await resendUnsentLogsBeforeFinish();
   persistLocalSession();
 
   if (!summaryEl) return;
-  if (failedLogCount > 0) {
+  if (unsentLogs.some((item) => !item.uploaded)) {
     summaryEl.textContent = "Some swipes could not be uploaded yet. Please keep this page open for a moment so we can retry.";
   } else {
     summaryEl.textContent = "Thank you so much! 🙏 Your swipes are saved and will help us build a better swipe keyboard.";
@@ -478,6 +524,10 @@ window.addEventListener("pagehide", flushPendingLogs);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") flushPendingLogs();
 });
+window.addEventListener("online", () => {
+  resendUnsentLogs();
+});
+setInterval(resendUnsentLogs, 20000);
 
 function looksLikeDesktop() {
   const noTouch = !("ontouchstart" in window) && navigator.maxTouchPoints === 0;
