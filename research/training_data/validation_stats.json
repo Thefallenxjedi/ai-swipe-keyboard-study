@@ -1,0 +1,86 @@
+{
+  "checks": {
+    "counts": {
+      "real_train": 71560,
+      "synthetic": 60000,
+      "augmented": 71560,
+      "split_train_ids": 71560,
+      "split_test_ids": 17954
+    },
+    "letters_and_raw_same_length": true,
+    "real_ids_equal_train_ids": true,
+    "augmented_sources_are_train_only": true,
+    "augmented_sources_touch_test": 0,
+    "augmented_one_copy_per_train_swipe": true,
+    "augmented_word_same_as_source": true,
+    "train_test_ids_disjoint": true,
+    "stored_letters32_mismatch_with_raw_points": {
+      "real_train": 766,
+      "synthetic": 739,
+      "augmented": 1154
+    }
+  },
+  "stats": {
+    "real_train": {
+      "n": 71560,
+      "median_points": 54.0,
+      "median_duration_ms": 962.0,
+      "median_path_length_kw": 11.81,
+      "median_path_length_ratio": 1.12,
+      "path_length_ratio_p10_p90": [
+        0.901,
+        1.382
+      ],
+      "first_letter_ok": 0.869,
+      "last_letter_ok": 0.72,
+      "letters_in_order_ok": 0.68,
+      "shape_top1": 74.0,
+      "shape_top3": 83.5,
+      "shape_n": 2000
+    },
+    "synthetic": {
+      "n": 60000,
+      "median_points": 84.0,
+      "median_duration_ms": 1411.0,
+      "median_path_length_kw": 16.7,
+      "median_path_length_ratio": 1.054,
+      "path_length_ratio_p10_p90": [
+        0.981,
+        1.218
+      ],
+      "first_letter_ok": 0.787,
+      "last_letter_ok": 0.658,
+      "letters_in_order_ok": 0.747,
+      "shape_top1": 61.5,
+      "shape_top3": 75.7,
+      "shape_n": 2000
+    },
+    "augmented": {
+      "n": 71560,
+      "median_points": 53.0,
+      "median_duration_ms": 935.0,
+      "median_path_length_kw": 11.95,
+      "median_path_length_ratio": 1.137,
+      "path_length_ratio_p10_p90": [
+        0.906,
+        1.422
+      ],
+      "first_letter_ok": 0.809,
+      "last_letter_ok": 0.696,
+      "letters_in_order_ok": 0.629,
+      "shape_top1": 71.6,
+      "shape_top3": 81.0,
+      "shape_n": 2000
+    },
+    "synthetic_same_words_as_real_sample": {
+      "shape_top1": 74.2,
+      "shape_top3": 84.7,
+      "shape_n": 2000
+    },
+    "synthetic_words": {
+      "unique_words": 10000,
+      "vocab_words_covered": 10000,
+      "vocab_size": 10000
+    }
+  }
+}
