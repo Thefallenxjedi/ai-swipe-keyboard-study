@@ -1,18 +1,20 @@
 # Kaggle runs for the swipe-keyboard paper
 
-Code-only notebooks that train/test **10 small AI models** plus **classic non-AI baselines**.
+Code-only notebooks that train/test **8 small AI models** (MobileLLM dropped: no HF access) plus **classic non-AI baselines**.
 Do not train in CI; run these later on free Kaggle (T4 GPU, 12 h/session).
 
 Data is pulled from this GitHub repo (`main`) at runtime — no Kaggle dataset upload.
+
+If a model cannot be accessed at smoke-test time (gated / 401 / 403), it is **skipped** and the other models still run. Skips are logged to `results/skipped_models.csv`.
 
 ## Notebooks
 
 | Notebook | Accelerator | What it runs | Est. wall time |
 |---|---|---|---|
 | `run0_classic.ipynb` | **CPU only** | n-gram (unigram / char6 / combo), shape (± prior), decision tree | ~1–3 h CPU |
-| `run1.ipynb` | GPU T4 | FLAN-T5-small, MobileLLM-125M, SmolLM2-135M, ByT5-small | **~9–10 h** |
+| `run1.ipynb` | GPU T4 | FLAN-T5-small, SmolLM2-135M, ByT5-small | **~7–8 h** |
 | `run2.ipynb` | GPU T4 | FLAN-T5-base, Gemma-3-270m, T5Gemma-S | **~8–9 h** |
-| `run3.ipynb` | GPU T4 | MobileLLM-350M, SmolLM2-360M, Qwen3-0.6B | **~14–16 h** (use 2 sessions; skip-done resumes) |
+| `run3.ipynb` | GPU T4 | SmolLM2-360M, Qwen3-0.6B | **~11–12 h** (may need 2 sessions; skip-done resumes) |
 
 Estimates assume **full train** (real 71,560 + augmented 71,560 + synthetic 60,000 = 203,120) and eval on **HWS 17,954 + real-user 454 + fake 20,000**, fp32, batch 32, 3 epochs, seed 42. Scaled from `results_kaggle_v8_final.csv` (old 71k-train / 3k-test LoRA timings) with extra budget for full FT and larger eval.
 
@@ -21,17 +23,17 @@ Estimates assume **full train** (real 71,560 + augmented 71,560 + synthetic 60,0
 | # | Model | HF id | Fine-tune | LR | LR source | Est. h | Notebook |
 |---|---|---|---|---|---|---|---|
 | 1 | FLAN-T5-small | `google/flan-t5-small` | full | 1e-3 | old best | 2.0 | run1 |
-| 2 | MobileLLM-125M | `facebook/MobileLLM-125M` | full | 5e-4 | sensible | 2.5 | run1 |
-| 3 | SmolLM2-135M | `HuggingFaceTB/SmolLM2-135M` | full | 1e-3 | same family as 360M best | 2.5 | run1 |
-| 4 | ByT5-small | `google/byt5-small` | full | 1e-3 | sensible | 2.5 | run1 |
-| 5 | FLAN-T5-base | `google/flan-t5-base` | full | 5e-4 | sensible | 3.5 | run2 |
-| 6 | Gemma-3-270m | `google/gemma-3-270m` | LoRA r64/α128 | 1e-3 | old best | 3.5 | run2 |
-| 7 | T5Gemma-S | `google/t5gemma-s-s-ul2` | LoRA r64/α128 | 2e-4 | old best | 2.0 | run2 |
-| 8 | MobileLLM-350M | `facebook/MobileLLM-350M` | LoRA r64/α128 | 5e-4 | sensible | 4.5 | run3 |
-| 9 | SmolLM2-360M | `HuggingFaceTB/SmolLM2-360M` | LoRA r64/α128 | 1e-3 | old best | 5.0 | run3 |
-| 10 | Qwen3-0.6B | `Qwen/Qwen3-0.6B` | LoRA r64/α128 | 2e-4 | old best | 6.5 | run3 |
+| 2 | SmolLM2-135M | `HuggingFaceTB/SmolLM2-135M` | full | 1e-3 | same family as 360M best | 2.5 | run1 |
+| 3 | ByT5-small | `google/byt5-small` | full | 1e-3 | sensible | 2.5 | run1 |
+| 4 | FLAN-T5-base | `google/flan-t5-base` | full | 5e-4 | sensible | 3.5 | run2 |
+| 5 | Gemma-3-270m | `google/gemma-3-270m` | LoRA r64/α128 | 1e-3 | old best | 3.5 | run2 |
+| 6 | T5Gemma-S | `google/t5gemma-s-s-ul2` | LoRA r64/α128 | 2e-4 | old best | 2.0 | run2 |
+| 7 | SmolLM2-360M | `HuggingFaceTB/SmolLM2-360M` | LoRA r64/α128 | 1e-3 | old best | 5.0 | run3 |
+| 8 | Qwen3-0.6B | `Qwen/Qwen3-0.6B` | LoRA r64/α128 | 2e-4 | old best | 6.5 | run3 |
 
-Gated models (need Hugging Face license click + Kaggle Secret **`HF_TOKEN`**): Gemma-3-270m, T5Gemma-S. MobileLLM may require `trust_remote_code`. **Never print the token.**
+Not run (kept in `model_configs.py` only): MobileLLM-125M / MobileLLM-350M — gated, no access on the study HF account.
+
+Gated models that *are* scheduled (need Hugging Face license click + Kaggle Secret **`HF_TOKEN`**): Gemma-3-270m, T5Gemma-S. **Never print the token.**
 
 Shared training settings (all AI models): epochs=3, batch=32, seed=42, fp32, warmup_ratio=0.03, weight_decay=0.01, max input 96 / target 16 tokens, beam=5 top-3, greedy speed over ~300 words at batch 1.
 

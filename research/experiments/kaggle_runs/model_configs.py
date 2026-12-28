@@ -1,4 +1,6 @@
-"""The 10 models: Hugging Face ids, fine-tune mode, learning rates, notebook split.
+"""Model configs: Hugging Face ids, fine-tune mode, learning rates, notebook split.
+
+MobileLLM entries are kept but run=None (gated, no access). Eight models are scheduled.
 
 Learning rates marked "old best" come from results_kaggle_v8_final.csv / the old
 comparison notebook re-runs. Others are sensible defaults for full FT or LoRA.
@@ -26,11 +28,11 @@ MODELS = {
         "fine_tune": "full",
         "lr": 5e-4,
         "lr_note": "sensible full-FT for ~125M decoder",
-        "gated": False,
+        "gated": True,
         "trust_remote_code": True,
         "tokenizer_use_fast": False,
         "est_hours": 2.5,
-        "run": 1,
+        "run": None,  # not run: gated, no HF access on the study account
     },
     "smollm2-135m": {
         "hf_id": "HuggingFaceTB/SmolLM2-135M",
@@ -93,11 +95,11 @@ MODELS = {
         "fine_tune": "lora",
         "lr": 5e-4,
         "lr_note": "sensible LoRA for ~350M decoder",
-        "gated": False,
+        "gated": True,
         "trust_remote_code": True,
         "tokenizer_use_fast": False,
         "est_hours": 4.5,
-        "run": 3,
+        "run": None,  # not run: gated, no HF access on the study account
     },
     "smollm2-360m": {
         "hf_id": "HuggingFaceTB/SmolLM2-360M",

@@ -51,6 +51,46 @@ def get_hf_token():
     return token  # never print
 
 
+def is_access_error(exc: BaseException) -> bool:
+    """True if the failure is missing HF access (gated / 401 / 403), not a code bug."""
+    names, texts = [], []
+    cur = exc
+    seen = set()
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        names.append(type(cur).__name__)
+        texts.append(str(cur))
+        cur = cur.__cause__ or cur.__context__
+    blob = " ".join(names + texts).lower()
+    needles = (
+        "gatedrepoerror",
+        "repositorynotfounderror",
+        "gated repo",
+        "gated repository",
+        "not in the authorized list",
+        "401",
+        "403",
+        "unauthorized",
+        "access to model",
+        "cannot access gated",
+        "restricted",
+        "please enable access",
+        "agree to share your contact",
+    )
+    return any(n in blob for n in needles)
+
+
+def append_skipped_model(results_dir, short_name, hf_id, reason):
+    path = os.path.join(results_dir, "skipped_models.csv")
+    rows = []
+    if os.path.exists(path):
+        import csv
+        rows = list(csv.DictReader(open(path)))
+    rows = [r for r in rows if r.get("model") != short_name]
+    rows.append({"model": short_name, "hf_id": hf_id, "reason": reason})
+    write_csv(path, rows, ["model", "hf_id", "reason"])
+
+
 def free_cuda():
     gc.collect()
     if torch.cuda.is_available():
@@ -488,21 +528,40 @@ def run_models(model_names, repo_dir, work_dir, notebook_name, smoke=False, skip
             raise KeyError(f"Unknown model {name}")
         confs.append((name, cfg.MODELS[name]))
 
-    # ---- smoke test every model in this notebook, then stop clearly on failure
+    # ---- smoke test every model in this notebook
+    # Access failures (gated / 401 / 403): skip and continue. Any other failure: stop.
+    runnable = list(confs)
     if not skip_smoke:
         log("=" * 70)
         log("SMOKE TEST (load + 10 train steps + 5 predictions) for every model in this notebook")
+        runnable = []
         for short_name, conf in confs:
             try:
                 smoke_one(short_name, conf, token, device, train_pairs, log)
+                runnable.append((short_name, conf))
             except Exception as e:
+                if is_access_error(e):
+                    reason = f"no access: {type(e).__name__}: {e}"
+                    log(f"SKIPPED {short_name}: no access ({conf['hf_id']})")
+                    append_skipped_model(results_dir, short_name, conf["hf_id"], reason)
+                    free_cuda()
+                    continue
                 raise RuntimeError(
                     f"SMOKE TEST FAILED for model '{short_name}' ({conf['hf_id']}): {e}"
                 ) from e
-        log("All smoke tests passed.")
+        if not runnable:
+            raise RuntimeError(
+                "SMOKE TEST: every model in this notebook was SKIPPED (no HF access). "
+                "Accept licenses / set HF_TOKEN, or change MODELS."
+            )
+        skipped = [n for n, _ in confs if n not in {x for x, _ in runnable}]
+        if skipped:
+            log(f"Smoke done. Skipped (no access): {skipped}. Continuing with: {[n for n, _ in runnable]}")
+        else:
+            log("All smoke tests passed.")
 
-    # ---- train + eval each model
-    for short_name, conf in confs:
+    # ---- train + eval each model that passed smoke (or all, if smoke skipped)
+    for short_name, conf in runnable:
         if model_done(results_dir, short_name, list(test.keys())) and not smoke:
             log(f"{short_name}: all test sets already in results_all.csv — SKIPPING")
             continue
