@@ -1,4 +1,6 @@
-"""The 10 models: Hugging Face ids, fine-tune mode, learning rates, notebook split.
+"""Model configs: Hugging Face ids, fine-tune mode, learning rates, notebook split.
+
+MobileLLM entries are kept but run=None (gated, no access). Eight models are scheduled.
 
 Learning rates marked "old best" come from results_kaggle_v8_final.csv / the old
 comparison notebook re-runs. Others are sensible defaults for full FT or LoRA.
