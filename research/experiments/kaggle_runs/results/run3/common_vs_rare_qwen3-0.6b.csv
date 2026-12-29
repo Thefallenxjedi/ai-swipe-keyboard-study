@@ -1,0 +1,7 @@
+run,test_set,group,count,top1_pct,top3_pct
+qwen3-0.6b,hws_test,len2_3_common,4708,88.0,94.75
+qwen3-0.6b,hws_test,len2_3_rare,586,60.58,81.74
+qwen3-0.6b,real_user,len2_3_common,130,88.46,95.38
+qwen3-0.6b,real_user,len2_3_rare,0,,
+qwen3-0.6b,fake_test,len2_3_common,694,56.63,76.95
+qwen3-0.6b,fake_test,len2_3_rare,1442,41.54,64.08

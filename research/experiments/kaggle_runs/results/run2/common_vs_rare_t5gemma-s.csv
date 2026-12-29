@@ -1,0 +1,7 @@
+run,test_set,group,count,top1_pct,top3_pct
+t5gemma-s,hws_test,len2_3_common,4708,87.47,94.18
+t5gemma-s,hws_test,len2_3_rare,586,50.34,73.55
+t5gemma-s,real_user,len2_3_common,130,84.62,91.54
+t5gemma-s,real_user,len2_3_rare,0,,
+t5gemma-s,fake_test,len2_3_common,694,50.0,71.18
+t5gemma-s,fake_test,len2_3_rare,1442,28.22,48.2

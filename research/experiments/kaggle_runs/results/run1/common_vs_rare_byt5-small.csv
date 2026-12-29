@@ -1,0 +1,7 @@
+run,test_set,group,count,top1_pct,top3_pct
+byt5-small,hws_test,len2_3_common,4708,88.04,94.48
+byt5-small,hws_test,len2_3_rare,586,63.65,82.25
+byt5-small,real_user,len2_3_common,130,86.92,93.85
+byt5-small,real_user,len2_3_rare,0,,
+byt5-small,fake_test,len2_3_common,694,55.91,80.55
+byt5-small,fake_test,len2_3_rare,1442,42.51,65.88

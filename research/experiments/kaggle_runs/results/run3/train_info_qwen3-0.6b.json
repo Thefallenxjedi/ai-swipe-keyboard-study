@@ -1,0 +1,12 @@
+{
+  "train_seconds": 16311.0,
+  "epoch_losses": [
+    1.1451,
+    0.5113,
+    0.2934
+  ],
+  "steps": 19044,
+  "n_train": 203120,
+  "epochs": 3,
+  "learning_rate": 0.0002
+}
