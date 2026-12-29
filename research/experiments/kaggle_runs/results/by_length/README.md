@@ -1,10 +1,12 @@
 # Accuracy by word length
 
-Top-1 and top-3 (%) for each AI model, by word length, on the three test sets. Built from `per_length_<model>_<test>.csv` by `make_length_tables.py`. Length 1 is left out.
+Top-1 and top-3 (%) for each AI model, by exact word length, on the three test sets. Built from `predictions_<model>_<test>.csv` by `make_length_tables.py` (so lengths 14+ are separate rows, not one `>=14` bucket). Length 1 is left out.
 
 The classic (run0) summary CSV has only short/medium/long group scores, not a full per-length breakdown, so **shape-prior is not in these tables**.
 
 Rows with **fewer than 20 words** are marked with † — those percentages jump around a lot and are less reliable.
+
+Check: for lengths **2–13**, counts and T1/T3 match the older `per_length_*` files (within rounding).
 
 Combined CSVs: `length_real_user.csv`, `length_hws_test.csv`, `length_fake_test.csv`.
 
@@ -25,7 +27,7 @@ Combined CSVs: `length_real_user.csv`, `length_hws_test.csv`, `length_fake_test.
 | 10† | 5 | 80.0 / 80.0 | 80.0 / 80.0 | 80.0 / 80.0 | 80.0 / 80.0 | 80.0 / 80.0 | 80.0 / 80.0 | 60.0 / 60.0 | 80.0 / 80.0 |
 | 11† | 1 | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 |
 
-Longest length with words in this set (from the per-length files): **11**.
+Longest word length in this set: **11**.
 
 ## How We Swipe test (17,954)
 
@@ -45,9 +47,13 @@ Longest length with words in this set (from the per-length files): **11**.
 | 11 | 288 | 75.69 / 80.9 | 81.25 / 88.19 | 69.1 / 74.65 | 77.78 / 82.64 | 50.0 / 68.75 | 46.53 / 59.03 | 65.28 / 80.21 | 73.26 / 85.76 |
 | 12 | 139 | 61.87 / 71.22 | 77.7 / 89.21 | 53.24 / 60.43 | 68.35 / 74.1 | 41.01 / 56.83 | 38.85 / 51.08 | 58.99 / 70.5 | 68.35 / 81.29 |
 | 13 | 53 | 71.7 / 83.02 | 77.36 / 84.91 | 52.83 / 58.49 | 75.47 / 84.91 | 50.94 / 69.81 | 33.96 / 50.94 | 60.38 / 75.47 | 73.58 / 84.91 |
-| >=14 | 44 | 75.0 / 86.36 | 77.27 / 86.36 | 38.64 / 43.18 | 72.73 / 79.55 | 50.0 / 56.82 | 34.09 / 50.0 | 77.27 / 81.82 | 75.0 / 81.82 |
+| 14 | 31 | 74.19 / 87.1 | 80.65 / 90.32 | 48.39 / 51.61 | 80.65 / 87.1 | 54.84 / 61.29 | 29.03 / 41.94 | 77.42 / 80.65 | 80.65 / 87.1 |
+| 15† | 7 | 71.43 / 71.43 | 71.43 / 85.71 | 28.57 / 28.57 | 71.43 / 71.43 | 42.86 / 57.14 | 42.86 / 71.43 | 71.43 / 71.43 | 71.43 / 71.43 |
+| 16† | 4 | 100.0 / 100.0 | 50.0 / 50.0 | 0.0 / 25.0 | 50.0 / 75.0 | 50.0 / 50.0 | 50.0 / 50.0 | 75.0 / 100.0 | 50.0 / 50.0 |
+| 17 | — | — | — | — | — | — | — | — | — |
+| 18† | 2 | 50.0 / 100.0 | 100.0 / 100.0 | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 | 50.0 / 100.0 | 100.0 / 100.0 | 50.0 / 100.0 |
 
-Longest length with words in this set (from the per-length files): **13** (plus a **≥14** bucket).
+Longest word length in this set: **18**.
 
 ## Fake test (20,000)
 
@@ -67,8 +73,12 @@ Longest length with words in this set (from the per-length files): **13** (plus 
 | 11 | 752 | 85.37 / 91.09 | 93.75 / 98.01 | 84.31 / 87.23 | 88.3 / 92.95 | 58.24 / 75.27 | 46.28 / 60.51 | 77.13 / 89.63 | 90.16 / 96.28 |
 | 12 | 418 | 82.54 / 89.71 | 95.69 / 97.61 | 75.84 / 77.27 | 84.93 / 91.63 | 58.85 / 74.16 | 37.32 / 56.46 | 78.23 / 87.08 | 91.63 / 97.13 |
 | 13 | 202 | 86.63 / 93.56 | 94.55 / 95.54 | 71.78 / 73.27 | 90.1 / 95.05 | 53.96 / 74.75 | 39.11 / 56.93 | 78.71 / 91.09 | 88.12 / 96.53 |
-| >=14 | 106 | 85.85 / 91.51 | 95.28 / 97.17 | 57.55 / 62.26 | 90.57 / 92.45 | 50.0 / 66.98 | 35.85 / 58.49 | 70.75 / 83.02 | 84.91 / 94.34 |
+| 14 | 78 | 91.03 / 94.87 | 97.44 / 98.72 | 65.38 / 66.67 | 94.87 / 96.15 | 52.56 / 66.67 | 39.74 / 60.26 | 75.64 / 85.9 | 87.18 / 94.87 |
+| 15 | 20 | 75.0 / 90.0 | 95.0 / 100.0 | 50.0 / 55.0 | 90.0 / 95.0 | 35.0 / 65.0 | 20.0 / 55.0 | 60.0 / 75.0 | 80.0 / 100.0 |
+| 16† | 6 | 66.67 / 66.67 | 66.67 / 66.67 | 0.0 / 50.0 | 66.67 / 66.67 | 66.67 / 66.67 | 33.33 / 50.0 | 33.33 / 66.67 | 66.67 / 66.67 |
+| 17 | — | — | — | — | — | — | — | — | — |
+| 18† | 2 | 50.0 / 50.0 | 100.0 / 100.0 | 0.0 / 0.0 | 0.0 / 0.0 | 50.0 / 100.0 | 50.0 / 50.0 | 100.0 / 100.0 | 100.0 / 100.0 |
 
-Longest length with words in this set (from the per-length files): **13** (plus a **≥14** bucket).
+Longest word length in this set: **18**.
 
 Full model names: flan-t5-small, smollm2-135m, byt5-small, flan-t5-base, gemma-3-270m, t5gemma-s, smollm2-360m, qwen3-0.6b.
