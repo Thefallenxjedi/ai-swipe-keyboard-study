@@ -1,0 +1,455 @@
+id,word,letters32,word_len,guess_1,guess_2,guess_3,top1_ok,top3_ok
+,the,ttttgggggghhhhhhhhgggggfffrrreee,3,the,thee,three,1,1
+,quick,qwwsddfgghuuuiiijhhhvvccvvbbnnkk,5,quick,buck,nick,1,1
+,brown,bbbvggfrrtyuiiiuytrewerttyhjjnnn,5,brown,between,brook,1,1
+,fox,fgghhhjjkkooooiiuuuhhggggfcccxxx,3,fox,good,cox,1,1
+,jumps,jjjiuuuijjkmmmmlllppooiuuggffdss,5,jumps,jump,jumpers,1,1
+,over,ooiiijjhhhhbvvvvvvvccfffffdreerr,4,over,never,cover,1,1
+,lazy,llkkjjhhggfddssaaazzzzzxxddfffgy,4,lazy,lady,lay,1,1
+,dog,ddfffggghhhjjiioooooiiijjhhhhggg,3,dog,doc,fog,1,1
+,mobile,mmkkoookjjnbbnjjjiiollllkjhgtrre,6,mobile,mobiles,mobile phone,1,1
+,keyboard,ljhgfrertyhhbbnjkkihgfdsasserrdd,8,keyboard,librarian,keyboards,1,1
+,study,ssddfffgtttghhuuuyhggffdddfffgyy,5,study,stuart,stud,1,1
+,model,mmmlkkooiijjhggfddddeerttyujkkll,5,model,modell,modelo,1,1
+,predict,poiuyttreddfghhuiuuhggvccccffrrt,7,predict,predicted,perfect,1,1
+,screen,ssdffcccccccfffrreerttyyhjjjnnnn,6,screen,screenn,screenan,1,1
+,finger,fgghhjuuiiiijjjjnnnnbbvggfffderr,6,finger,finder,fine,1,1
+,the,ttttgggggghhhhhhhyyyyytttrrrreee,3,the,three,thee,1,1
+,quick,qwwddffghhjuuiiuhhhgvccccvbbnnkk,5,quick,buck,nick,1,1
+,brown,bbvgffrrtyuuioijytrrewertyhhjnnn,5,brown,brook,browning,1,1
+,fox,fgghhhjjjkioiiiuuuygggggffcccxxx,3,fox,good,did,1,1
+,jumps,jjjuuuijjkmmmmmmlllppookjhggfdsa,5,jumps,thumbs,jump,1,1
+,over,oiiiujhhhhhvvvvvvvvccffffddeeerr,4,over,liver,never,1,1
+,lazy,llkkjhhggffdssaazzzzzzxxxfffggyy,4,lazy,lady,las,1,1
+,dog,dffggghhjjkkkkoooooiiiuuuyhggggg,3,dog,doing,doc,1,1
+,mobile,mmllooiijhhbbnnjkkiioolllkjhgfre,6,mobile,libole,nicole,1,1
+,keyboard,mjhgfertyyhhbbnjkoiuytdsaasrrrdd,8,keyboard,keyboards,keyboardard,1,1
+,study,ssdffggttyuujkiiuuyyggffddffggyy,5,study,studio,justify,1,1
+,model,mmllllooiijhggccxdddderttyujkkll,5,model,pixel,mozilla,1,1
+,predict,poiuyytredddfghjjiuhhggvccccggtt,7,predict,perfect,product,1,1
+,screen,ssddffccccccffffrreerrtghhjjjnnn,6,screen,screenn,screenan,1,1
+,finger,fghhhjuuiiiujjjjnnnbbbvvgfffdeer,6,finder,fine,finger,0,1
+,the,ttttyygghhhhhhhhggggffffddreeeee,3,the,thee,thes,1,1
+,quick,qweerttyuujjiiiuhhggccccvvbnnmkk,5,quick,wich,suck,1,1
+,brown,bbvgffrrrtyhioiuytrdswwedffvvbbn,5,brown,browns,browning,1,1
+,fox,ffgghhjiiooiiuuyyttrfddddzzzzzxx,3,ford,fox,for,0,1
+,jumps,jjjuuujjkmmmmmmkllppoiiuyttrdssz,5,jumps,jump,pumps,1,1
+,over,oiijhhhggfffccvvvvvccccddddeeerr,4,over,ever,offer,1,1
+,lazy,lkmnbvvfddsaazzxffcxxzzzzxdfggyy,4,lazy,lady,lask,1,1
+,dog,ddffggghhjjiioooooooiijjjjhhhhvv,3,doc,doing,dou,0,0
+,mobile,mmkkoooijjjbbbbbhjiiiolllkjhgfee,6,mobile,mobiles,,1,1
+,keyboard,ljhgretyuhhbbnnkkoiugfdaaserrrdd,8,keyboard,librarian,leonard,1,1
+,study,ssdffgttttgghhuuuyygfffxxdffggyy,5,study,stuart,studying,1,1
+,model,mmmkkkkoooiuuhgffdddeerrtyhjjkll,5,model,modelo,modell,1,1
+,predict,pouhgfreeeddxfghjiiuhgvcccccfgtt,7,predict,perfect,predicted,1,1
+,screen,ssdfggvccccfffrreddeeftyuijjjnnn,6,screen,screening,,1,1
+,finger,fgghjjiiikkkknnnnbbbggffdeeedrrr,6,finger,fingers,finder,1,1
+,the,tttttttygggghhhhggggfffffrreeeee,3,the,thee,three,1,1
+,quick,qqweerttyuuiiijjhhbvvvccvvbbnnkk,5,quick,buck,nick,1,1
+,brown,bvvggtrrtyyuioiuuytrewwwddfgvbnn,5,brown,brook,brownn,1,1
+,fox,ffgghhhuiiooooiiiuhhhhggvvcccxxx,3,fox,cox,fix,1,1
+,jumps,jjuuuuiikkkmmmllpplkjjbbvcxxzzsa,5,jumps,jimmy,jims,1,1
+,over,oooiijjjjhbbbbvvccccxxdddsseerrr,4,over,cover,once,1,1
+,lazy,llkjjhhggcxxssaaaazzzzxxxfffgyyy,4,lazy,lady,lat,1,1
+,dog,ddfffgghhhjjiiooooooiiiuuuhhhggg,3,dog,doc,did,1,1
+,mobile,mmmklooooijjjbbnjjioooollkjhgfdw,6,mobile,mobiles,mike,1,1
+,keyboard,kjhfdewrtyyhhbbnkkoiugfsaaserrds,8,keyboards,keyboard,keyboarders,0,1
+,study,sssdddfrtttyyuuuyyyggffdddfffgyy,5,study,stuart,,1,1
+,model,mmmkkkoooiijjhhgfdssseerttyhjkkl,5,model,motel,modell,1,1
+,predict,pooiuytreeeddfghuiijhhvvcccffftt,7,predict,perfect,predicted,1,1
+,screen,asdxxxxxxxxdddrrreeeerfffgvvbbnn,6,sexcam,xerox,screen,0,1
+,finger,fgghuiiiiiijjjnnnnnbbbbggffreerr,6,finger,fingers,fine,1,1
+,what,wwsssddxcvvhgggffdssaaazzdddfrrt,4,what,whats,whatt,1,1
+,you,yyuuujjjjkkkklllllooooooooiiiiuu,3,you,yu,thou,1,1
+,tomorrow,tyuiookkmmmmkkoiuytrtyuioiuytrew,8,tomorrow,tomorrows,tomorrow tomorrow,1,1
+,worked,eerghhjooiuyttrfghhjkkjhgtreeedd,6,worked,works,workeds,1,1
+,is,iiiuuuuuhhhhgggggffffffddddsssss,2,is,if,ic,1,1
+,glad,gffghhjklllkjjhggfddsaaazzddffdd,4,glad,flags,flag,1,1
+,morning,mmkkoiuytrttggbbnnjjjiijjnnnnbvg,7,morning,mornings,morninging,1,1
+,fox,fgghhhjjkkiiiiiuuuyhggggfccccxxx,3,fix,fox,flux,0,1
+,call,cccxxxzzzaaaassddfffgghhjjkkklll,4,call,cal,calm,1,1
+,waiting,wwaaasdffghjkiuyytyuuijjjnnnbbvg,7,waiting,wait,washing,1,1
+,this,ttyggghhhhhhjjuiiiuuyyytfffddsss,4,this,thus,thiss,1,1
+,are,aaaassssssddddddrrrrrrrrrreeeeee,3,are,ware,,1,1
+,expensive,eddxcvhkoiutergbnbvdsfgujhvvcfee,9,expensive,expensive and expensive,expensivescar,1,1
+,plane,ppllkkjhgfdssassdfgbnnnnbbggfrre,5,plane,lane,planes,1,1
+,mom,mmmmllllllooooooooookkkkkkmmmmmm,3,mom,look,lol,1,1
+,catch,ccxxxzsaaassddffttffffccccccvvbh,5,catch,catch catch,catch watch,1,1
+,available,asfvvcxasfguilljhfsasdgbbmmljhte,9,available,availables,availablee,1,1
+,thanks,tyhhhhgfdsaasdfgghnnnnmmkjhgfdds,6,thanks,thankss,thanks please,1,1
+,hey,bhhhhgggggttrrrreeesddddfffggyyy,3,hey,jesse,href,1,1
+,request,rewwwwerrtyyuyytrreewssszzddfftt,7,request,requests,request request,1,1
+,have,hggfddssaaaazsdffgvvvvvvcccfddde,4,have,gave,had,1,1
+,the,ttttggghhhhhhhhhhhggggtttrrrreee,3,the,thee,three,1,1
+,sensitive,sseerggbbvcxsdfguuytyuijhbvccfde,9,sensitive,sensitiveasian,sensitiveaward,1,1
+,happen,hggfdsasdfghjkloiuhgfreertyhhbbn,6,happen,halloween,hollywood,1,1
+,ink,iiiiijjjjjjjjnnnnnnnnnmmmmmmmkkk,3,ink,think,im,1,1
+,agreed,aaszzxxdffggffffddrrrrrreeeddddd,6,agreed,agrees,aged,1,1
+,possible,poiuytrdsdfgghijjjbbnnmllkjhgtre,8,possible,possibly,visible,1,1
+,mad,mmmmmmnnjhhhgggffdddsssaaaaazsss,3,mass,mas,mae,0,0
+,would,wedfghjjkoooiuytttghjkklkjjhgfdd,5,world,would,worlds,0,1
+,feeling,ffdreedfghhjkkllkiiiijjjnnnnbbvg,7,feeling,feelings,,1,1
+,with,weeedffggghhjjiiiiuuyyyttttggghh,4,with,smith,withs,1,1
+,can,ccxxxxzsssaaaazzzzxxxcccvvbbbbnn,3,can,cab,lan,1,1
+,problem,pouytryuiokjnnbnmllkjhtrergghnnn,7,problem,problems,problemellen,1,1
+,what,wwssdddffvvbhhggffddssaassddffft,4,what,whats,what what,1,1
+,you,yyyyuuujjjjjkkkkkklooooooiiiiuuu,3,you,toolbox,toolkit,1,1
+,tomorrow,tyhjkokkmmmmmkkkuytrtyuioiuytrew,8,tomorrow,tomorrows,tomorrow tomorrow,1,1
+,worked,weffghjkoiiuytrrffghjkjjhytreedd,6,worked,workeds,working,1,1
+,is,iiiuuuuuyyyyggggffffddddddssssss,2,is,us,this,1,1
+,glad,gghhjjkkllkkjjhhggffddsssaaaassd,4,glad,glass,,1,1
+,morning,mmkkkiuytrrthjjnnnnjjuijjnnnnbbv,7,morning,mornings,morninging,1,1
+,fox,ffgghhjjkkkooooiiiuuhhggggvcccxx,3,fox,cox,,1,1
+,call,ccxxxxzssaaaaszxxxffgghhjnnmklll,4,call,cal,calm,1,1
+,waiting,wwaassdfghjkiuyyyhjjiiijjnnnbbvg,7,waiting,wishing,washing,1,1
+,this,tttggghhhjjjjiiiuuyyytttffddddss,4,this,thus,thiss,1,1
+,are,aaaassssssddddddddrrrrrrrreeeeee,3,are,aree,,1,1
+,expensive,eedxcvjkojyreryhhnnvfddfhjhvccde,9,expensive,expensiveness,expensives,1,1
+,plane,pplllmmnbvfdssasdffgbnnnbbvgffre,5,plane,planes,plant,1,1
+,mom,mmmmmmkkkkkkooooooooookkkkkkmmmm,3,mom,moon,,1,1
+,catch,ccxxzzaazzddffftttffffcccccvvvhh,5,catch,catch catch,catch watch,1,1
+,available,asfghbvcxasfghuklkhgdssxvbnmkiut,9,aboriginal,available,albania,0,1
+,thanks,ttghhytfdsaasxccvbnnmmkkjhgffdsa,6,thanks,thankss,thanks thanks,1,1
+,hey,hhhggggggffrrrrreeesddddffffgggg,3,greg,hey,reg,0,1
+,request,reewqwssdffgyuyytrreewsssssddfft,7,request,requests,request request,1,1
+,have,gffdssaaassdffggbbvvvvvvccffddde,4,have,gave,dave,1,1
+,what,wwesddffgghhggffddzzaaaassddrttt,4,what,whats,whatt,1,1
+,you,yyyuuuuuiiikoooooooooooooiiiiuuu,3,you,yu,yo,1,1
+,tomorrow,tyiooookkmmmkkoouytrtryuioiuyrew,8,tomorrow,tomorrows,tomorrow tomorrow,1,1
+,worked,wertyuiooiuytrrtyhjkkjhgfdeeeddd,6,worked,world,worlde,1,1
+,is,iiiiuuuuuuhhhhgggggffffdddddssss,2,is,if,this,1,1
+,glad,gghjjkkllllkkjjhhggffddzsaaaassd,4,glad,glass,flags,1,1
+,morning,mmkkooiuyrrtghbnnnnjkiiijjnnnbbg,7,morning,mornings,morninging,1,1
+,fox,ffgghhjjjkkooooiijjjhhhbvvvcccxx,3,fox,cox,doc,1,1
+,call,ccxxzzsaaaaassddfgghhjjkklllllll,4,call,cal,val,1,1
+,waiting,wwaaasdffghuiiuytyuiiijjjnnnnbbg,7,waiting,waitings,wait,1,1
+,this,ttyyyhhhhjjjiiiiiiuuyyyggffdddss,4,this,tits,thy,1,1
+,are,aaaaaassssssssddddrrrrrrrrreeeee,3,are,ware,,1,1
+,expensive,eesxcvjkpiyfsrfvbnbcsdfyiihbvfde,9,expensive,extensive,inexpensive,1,1
+,plane,ppllkjjhgcxzzaaazzxcvbnnbvgffdee,5,plane,planes,,1,1
+,mom,mmmmmkkkkkiioooooooiiikkkkkmmmmm,3,mom,kim,mon,1,1
+,catch,ccxxxssaaassderrttttffffccccvvbh,5,catch,catch catch,catch watch,1,1
+,available,asfvbcxasdguiolkjgdaaxcvbnmljgre,9,available,availablee,availables,1,1
+,thanks,ttghjhgfdsaassdcvvbnmmmkkjhgfdds,6,thanks,thankss,thanks please,1,1
+,hey,hhhhhggggffffdreeeeerrrffffggyyy,3,hey,they,her,1,1
+,request,rrewwqwwerrttyuuyttrreewsssddrrt,7,request,requests,request request,1,1
+,have,hhggfddsaaaazxxcccvvvvvvccdddsew,4,have,has,had,1,1
+,the,ttttyyyyyhhhhhhhhggggffffdrreeee,3,the,thee,thes,1,1
+,sensitive,sseedfvbnnbcdsdghiiytyiuhbbvcdde,9,sensitive,sensitive and,sensitiveness,1,1
+,happen,hgfdsasdfhjklpplpoiuyreeryuujjnn,6,happen,bahrain,hamburg,1,1
+,ink,iiiiijjjjjjjjnnnnnnnnnnmmmmmkkkk,3,ink,think,im,1,1
+,agreed,aaasssxxccvggffffrrreeeeeeeddddd,6,agreed,agrees,acre,1,1
+,possible,poiuhgdsssdfgyuiijjhbnmmlljuytre,8,possible,visible,passive,1,1
+,mad,mmmmnnnbbbvvvccxxdsssaaaaaasssdd,3,mass,mad,made,0,1
+,would,weerttyuuioooiuuuiiollokjjhggfdd,5,would,wolf,,1,1
+,feeling,fddewedeeerfghjkllloiikknnnnbbvg,7,feeling,feelings,,1,1
+,with,wweeerrttyyyuuiiiuuyyyttttyyhhhh,4,with,smith,wit,1,1
+,can,ccxxxxzsssaaaaasssdddfccvvvbbbnn,3,can,cab,cann,1,1
+,problem,poiutryuiokjnbnmllkjgfrertuijkmm,7,problem,petroleum,probability,1,1
+,plenty,ppllkjhgfdeerthhjnnnnbhggtttyuyy,6,plenty,plentyy,,1,1
+,sad,asssssssssaaaaaaaaaaaassssssssss,3,ass,a,as,0,0
+,asking,aasddfghhjkkkkiiuijjjjnnnnnbbbgg,6,asking,walking,making,1,1
+,holiday,hjjkooooolllooiijjhgfdsaaasddfty,7,holiday,holland,holly,1,1
+,good,gghhjjjkoooooiioooiiuuuhggffdddd,4,good,god,gods,1,1
+,to,tttttyyyyyyyuuuuuuuiiiiiiooooooo,2,to,too,rip,1,1
+,concern,cvbhjjiioiikjnnbvccxddeerfffvvbn,7,concern,concerns,concernn,1,1
+,that,tttyghhhhgggffdddssaaaassdddrrtt,4,that,thats,the,1,1
+,get,ggggggfffffddreeeeeeeeerrrrttttt,3,get,her,hey,1,1
+,definitely,ddeerfghiiijnnnnjkiiutrrtuioljyy,10,definitely,definitelys,denial,1,1
+,forget,ffghhjiiooiiuyytrtttggggffdeerrt,6,forget,forge,forgot,1,1
+,we,wwwwwwwwwwweeeeeeeeeeeeeeeeeeeee,2,we,wee,wed,1,1
+,silly,ssdffgghhhuuiiiiioollllllkkjuuyy,5,silly,silk,supply,1,1
+,anything,asddcvbnnnjhhyttghjjiiijjjnnnbvg,8,anything,everything,any,1,1
+,flu,fffggghhhjjjkkkllllllloooiiiuuuu,3,flu,floy,you,1,1
+,better,bbbvvvffffddeeeerrrttttttrreeerr,6,better,beer,beta,1,1
+,yesterday,ytreewssssdrtttrertrfdssaasdftyy,9,yesterday,forestry,statutory,1,1
+,what,wwsssddffghhhhggfddssaaassddffrt,4,what,whats,watt,1,1
+,you,yyuuuujjjkkkkkkkooooooooiiiiuuuu,3,you,your,joyce,1,1
+,tomorrow,tyhjiookkmmmmkkoiutrtgjioijhgrew,8,tomorrow,tomorrow  tomorrow,tomorrows,1,1
+,worked,werfghjkooiuyttrdfghjjkjhgfreedd,6,worked,works,workeds,1,1
+,is,iiiiuuuuyyyyyttfffffdddddsssssss,2,is,us,this,1,1
+,glad,gfdfgghjkllkjhgffdsaazzzxcvbvcfd,4,glad,glasgow,iceland,1,1
+,morning,mmkkooiuyrrtujjnnnnjjiiikjnnnbvg,7,morning,mornings,morninging,1,1
+,fox,fgghhhjjkkoooiiuuhhhhgggfccccxxx,3,fox,cox,good,1,1
+,call,ccxxxxzsaaaazzzxxcffgghhhjjkmlll,4,call,cal,campbell,1,1
+,waiting,wwaaasdfghhjkiuytgghuiujjnnnbbvg,7,waiting,waitin,wait,1,1
+,this,ttfgggghhhjjjuiiiuuuyyttffdddsss,4,this,thus,thiss,1,1
+,are,aaaassssssdddddddfffrrrrrrrreeee,3,are,aree,,1,1
+,expensive,eddxcvjkouyrerhjnnbvfsdguuhvvfde,9,expensive,expensive and expensive,expensiverepublic,1,1
+,plane,ppllkkjhgfdsaazzxcvbbnnnbbggffee,5,plane,planes,,1,1
+,mom,mmmmmkkkkkloooooooooollkkkkmmmmm,3,mom,atom,mon,1,1
+,catch,cxxxssaassddffftttffffcccccvvvbh,5,catch,catch catch,catch watch,1,1
+,available,azzzccdsadghjilljgfsazcvnmlljyre,9,available,availables,availablee,1,1
+,thanks,ttghjjjhgffdsaazzxcvbbnnkjhhgfds,6,thanks,thankss,thanks thanks,1,1
+,hey,hhhgggggfffffddeeeeeeerrrrttttyy,3,hey,her,they,1,1
+,request,reewqwwsdffghuuyytreeewsssddfftt,7,request,requests,request request,1,1
+,have,hggffddssaaaazzzxxccvvvvcfffddde,4,have,gave,has,1,1
+,the,ttttgggggghhhhhhhgggggttttrrreee,3,the,thee,three,1,1
+,sensitive,sseerfgvbvcdsdfguytyuuhhvvccfdde,9,sensitive,sensitives,sensitive and,1,1
+,happen,hgfdsaasdfgghjopoiuytreertgghbbb,6,happen,happened,happens,1,1
+,ink,iiiijjjjjjjjnnnnnnnnnnmmmmmmmkkk,3,ink,think,im,1,1
+,agreed,aazzzxxcvvbhggffrrreeedffgggffdd,6,agreed,aged,agrees,1,1
+,possible,poiuytddsdfghjiijjbbbnmllkjhgtre,8,possible,visible,possibly,1,1
+,mad,mmmnnnbbbvvvvcffdddsssaaaaaaasss,3,mass,mae,mas,0,0
+,would,wedffghjjkooiuuyyghhjkklkkjhgffd,5,would,should,world,1,1
+,feeling,fffrerfgghjjkllllooiijjjjnnnbbvg,7,feeling,feelings,,1,1
+,with,weedddffgghhjjjkkiiiuuyyttgggghh,4,with,though,south,1,1
+,can,cxxxxxzsssaaazzzzxxxccvvvbbbbnnn,3,can,cab,lan,1,1
+,problem,pojhgrrtuiokknbnmmlkjhtretyhjnnm,7,problem,problems,,1,1
+,plenty,ppllkjhhgfdeertyyhhjnnnnbhhgttyy,6,plenty,penny,,1,1
+,sad,saaaaaazzzzxxxcccvvvbvvvvcccfddd,3,have,save,saver,0,0
+,asking,aasddfghhjkkkkiiiiijjjnnnnnbbvgg,6,asking,walking,alking,1,1
+,holiday,hjkkkooollllkiiuuhggfdsaaasddfty,7,holiday,holland,holidays,1,1
+,good,ghhhjjjkkkooooooiiiuuhhgggfffddd,4,good,god,gods,1,1
+,to,tttyyyyyyyyyuuuuuuuuiiiiiiiioooo,2,to,too,you,1,1
+,concern,cvbjjjioiikjnnnbvvccffdrrtgggbbb,7,concern,concernn,concerns,1,1
+,that,tttggghhhhyttffdddssaaasssddrttt,4,that,the,thats,1,1
+,get,ggfffffffddddeeeeeeeeerrrrrttttt,3,get,terry,betty,1,1
+,definitely,ddeffghuuujnnnnjjiuytrefgjkllkuy,10,definitely,denial,definitelys,1,1
+,forget,fgghhjkioiiuuyttrrfffggfffdeerrt,6,forget,forge,forgot,1,1
+,we,wwwwwwwwwwwwwwwwweeeeeeeeeeeeeee,2,we,wee,wed,1,1
+,silly,ssddfgghhhjjjiiiiikkklllkkjjhuyy,5,silly,silk,skill,1,1
+,anything,asdfgbbnnnhhhuyttghhjiiijjjnnbvg,8,anything,everything,nothing,1,1
+,flu,ffgggghhhhjjjjkkkkllllkkkkjiiuuu,3,flu,fly,you,1,1
+,better,bbbbvvvvgffffddeerrrtttttrreeerr,6,better,meter,converter,1,1
+,yesterday,yttreessssddfttrerrffdsaaasdffyy,9,yesterday,astronomy,forestry,1,1
+,will,weeeerrrttggghhuuuiiiiiiiokkklll,4,will,willll,will will,1,1
+,it,iiiiiuuuuuuuuhhhhhhyyyyyyytttttt,2,it,ot,ut,1,1
+,chocolate,cvbhjoijhvvcvnmllollkbvfdasdftre,9,chocolate,chocolate and chocolate,chocolates,1,1
+,attend,aasddfftttreeerfgghhhbnnbbbvvffd,6,attend,attends,attended,1,1
+,pig,pppoooooiiiiiuuuuuuhhhhhhhhggggg,3,pig,mug,fig,1,1
+,wise,weerrtyyuuiiuuyygfddsssssddfrrre,4,wise,wow,wife,1,1
+,different,dfghhjiiuuggfddeereedfggbbbbhggt,9,different,student,distinct,1,1
+,keep,mkjjhhhgggfffdeeerrrttyyuuiiioop,4,keep,kerry,meetup,1,1
+,rat,rreedsssssaaaaaaasssdddfffgttttt,3,rat,great,fast,1,1
+,message,mnnbvgffdeeeeddfggfdsaasddfgfdee,7,message,messages,marriage,1,1
+,need,nnnnbbbbbvggggffffrreeeeeedddddd,4,need,med,needed,1,1
+,for,ffggghhhhjjjkioooiiiuuuuyyytttrr,3,for,four,dot,1,1
+,surprise,sdfghuyrrtuiooiuytrtyuuhgvccxdse,8,surprise,surprises,surprise and,1,1
+,sorry,ssddffgghhjjkioiiuuuyyttrrrfftyy,5,sorry,short,sort,1,1
+,hop,hhjjjjjkkkkkkkoooooooooooooopppp,3,hop,help,do,1,1
+,wait,eewwssaaaaasssddfffgghhuiiuuyyyt,4,wait,easy,eau,1,1
+,important,ikkkmmmllpoiytrtrrsaazxcvbnnbhgt,9,important,imperial,impressive,1,1
+,sky,ssdddfffggghhhjjjkkkkkjjjjjhuuyy,3,sky,kay,silly,1,1
+,could,cvvbbjjkkkoooiiuyujkkllkjjhggffd,5,could,couple,should,1,1
+,walking,wwaaassdfghjjklllkkkiiijjjnnnbbg,7,walking,walling,wing,1,1
+,your,yyuuujjkkkooooooiiiiuuuuyyytttrr,4,your,you,yet,1,1
+,not,nnnnnnjkkkkkkkooooooiiiuuuyyyttt,3,not,boot,about,1,1
+,information,ijjnbvfghiutrfgnmnbcdaadtyiokkmn,11,information,invision,informationstorm,1,1
+,finish,fghhuuiijjjnbbnnjjjiiuygffdddfgh,6,finish,finishing,,1,1
+,ear,eeeeeesssssaaaaaaaaasssssdddrrrr,3,ear,appear,,1,1
+,draft,ddddfrrrrreesssaaaaasssddffffftt,5,draft,drafts,drafty,1,1
+,weather,weeeewaaaassddfftttrreeddffrrrrr,7,easter,we,weather,0,1
+,should,sddffghhjjkkoiiuuikkllkkjjhggfdd,6,should,souls,shoulds,1,1
+,on,oooooookkkkkkkkkkkjjjnnnnnnnnnnn,2,on,ok,in,1,1
+,suggest,sddfgghhuuuyhgggfffdeeessssddfft,7,suggest,suggested,suggests,1,1
+,please,pppllllkjjhggffdeeewwaaaaassssee,6,please,pleases,please please,1,1
+,see,sssssssssssssssssssseeeeeeeeeeee,3,see,se,s,1,1
+,connected,cvbjkookknnnbvffreeddcccffttredd,9,connected,connecteds,,1,1
+,doctor,dfghjjoijjhbvccccffgttyuioiiuytr,6,doctor,dick,dover,1,1
+,me,mmmmnnnnnbbbbbvgggggfffffffrreee,2,me,mr,ne,1,1
+,dates,ddssaaaaassdddfrttttrrreeeesssss,5,dates,date,dated,1,1
+,question,qwedfghuuytreesssdfrrtyuiokkknnn,8,question,quest,questions,1,1
+,fix,ffgghhhjjjiiiiuuuyhhgggggcccccxx,3,fix,fox,fixed,1,1
+,soon,ssddffgghhhjjkkoooookkkkkjnnnnnn,4,soon,son,sson,1,1
+,earlier,eesssaassdrttyhhjkkkkiiuyytrreer,7,earlier,eat,,1,1
+,about,aassddfcvvvbbbbbnnjjjjkioiuuyytt,5,about,aboutt,ann,1,1
+,in,iiiiiiiiijjjjjjjjjjjjjjnnnnnnnnn,2,in,im,inn,1,1
+,absolutely,asdfvbvcdsdghjiiollkiuyttyjklkjh,10,absolutely,absorption,,1,1
+,flower,fgghhjjklllllooiiuuyytrreewweerr,6,flower,flowers,flyer,1,1
+,pot,pppooooooiiiiiiuuuuuuyyyyyyttttt,3,put,pot,pit,0,1
+,wild,eeerrtgghjjiiiioklllkkjjhhggffdd,4,wild,would,wolf,1,1
+,restaurant,reesasdftdsaadfgyrrertghhnnnhhyt,10,restaurant,restaurants,resistant,1,1
+,been,bbbbbvgggfffrrerrttgghhhjjnnnnnn,4,been,ben,berlin,1,1
+,fly,ffggghhhjjjkkkllllllkkkkjjjuuuyy,3,flu,fly,butterfly,0,1
+,country,cvvbnjkklooiuuhhhhbbnbbhgggttrty,7,country,county,counties,1,1
+,here,hhgggggfffffdddeeeerrrrttrrreeee,4,here,there,he,1,1
+,too,ttyyyyyyyyyuuuuuuuuiiiiiiiiooooo,3,to,too,you,0,1
+,wondering,weryuiookkknnbvfddeetyuiijjnnbvg,9,wondering,wondering and wondering,wonderingiality,1,1
+,cancel,cxzsaasdxcvbbnnbvcccddderfghhjkl,6,cancel,camel,canal,1,1
+,what,wweddfgghjhuyttffddzzaaawweerftt,4,what,quarter,wheat,1,1
+,you,yyyuuuuiiiiooooooooooiiiiiiuuuuu,3,you,your,roy,1,1
+,tomorrow,tuookmmkokkmkoitetuiugfryoouyfdw,8,tomorrow,tomorrows,tomorrowa,1,1
+,worked,wertyuioooiuuygfrtthjkkhgfdeeess,6,worked,works,workers,1,1
+,is,iiuuuuuyyyyttttrffddddssssssssza,2,is,usa,its,1,1
+,glad,gghhnkkllllllkjjhhggfddssaaaasdd,4,glad,glass,,1,1
+,morning,mmkkooiytfrrfgvbnbhjuiiiujhbbbvg,7,morning,mornings,morninging,1,1
+,fox,fffgghhjiiooooooiijjjjbbbvvccxxz,3,fox,docs,divx,1,1
+,call,xxxxzzzaaaassdffgghhjjklllllllll,4,call,cal,val,1,1
+,waiting,wqaasdfghiiiiijhyttyhiiikjnnbbvg,7,waiting,wishing,waitings,1,1
+,this,tttgghhhhjuiiiiiiiuuhhhggfddssaa,4,this,thy,tits,1,1
+,are,aaaaaaaassssseeeeeeerrrrrrrreeee,3,are,ware,aware,1,1
+,expensive,edxxcgjooutedhjmnvcdssfhoiuhvcde,9,expensive,expensive and expensive,expensivejobs,1,1
+,plane,ppllknbvvcxsaazzxcvvbnbbvccfddee,5,plane,lane,planes,1,1
+,mom,mmmmkkkkoooooooookkkkmmmmmmmmkkk,3,mom,mik,moor,1,1
+,catch,cxzzzaasddttttttrrfffxxxccfggyhh,5,catch,carry,cat,1,1
+,available,asfgvcxzasfhjiiygdsasdgbjjgfxfgh,9,abraham,anaheim,available,0,1
+,thanks,ttyggfdsaaazxcvbnnnnkkkijhggfdss,6,thanks,thank,thankss,1,1
+,hey,hgggfffdddssewwweerrrtttyyyyuuuu,3,hwy,hey,gwy,0,1
+,request,reewqweerfguuuytreessddfttreessx,7,requested,required,requests,0,0
+,have,hggffddssaaaasszxxxxccxxxxdssswe,4,have,ace,,1,1
+,the,ttttyyyhhhhhhhggggffffffddddssee,3,the,thee,thes,1,1
+,what,wweerrtgghgggffdssaaaaaseeerrrtt,4,what,whats,whatt,1,1
+,you,yyyuuuuuiiiiiiooooooooiiiiiiuuuu,3,you,yu,yo,1,1
+,tomorrow,tyuiokkkmmmmmkkoiuytrtyuiiuytrew,8,tomorrow,tomorrows,tomorrow tomorrow,1,1
+,worked,weertyuiopoiuytrertyyjhgtreeesdd,6,worked,sorted,worried,1,1
+,is,iiiuuuuuuyyygggggffffdddddssssss,2,is,us,this,1,1
+,glad,ghhhjjkkkkjjnbbvvcffddssaaassddf,4,glad,glads,,1,1
+,morning,mmkkooiuytrrffvvnnnjjiiijjnnbbgg,7,morning,mornings,morninging,1,1
+,fox,ffggghhjiiioooiijjjhhhhvvvccxxxx,3,fox,cox,fix,1,1
+,call,ccxxzzzzaaazsddfffgghhjjkkklllll,4,call,cal,calm,1,1
+,waiting,wwaaasdftyuiiuytyuiiijjjnnnnbbvg,7,waiting,waitings,waitinga,1,1
+,this,tttggghhbhhhjjjiiiiuuhhggffdddss,4,this,thy,t this,1,1
+,are,aaaaaasssssssseeeeerrrrrreeeeeee,3,are,ware,aree,1,1
+,expensive,eddxcgjooiyredfbnbcdsfyuijhvcfde,9,expensive,expensive and expensive,expensivescar,1,1
+,plane,pplllkjhbvcdsaasdfvvbnnnbbvvffdd,5,plane,land,plans,1,1
+,mom,mmmmmmkkkkkoooooooookkkkkmmmmmmm,3,mom,atom,mon,1,1
+,catch,cxxzzaassserrttttffffcccccvvhhhh,5,catch,catch catch,catchach,1,1
+,available,azxcxzasfhjiklmnhfdssdcvnmlkhgre,9,available,availables,availablee,1,1
+,thanks,tgghhgfdssazxccvbbnnmmkkjjhgfdss,6,thanks,thankss,thanks please,1,1
+,hey,hhgggggffffdreeeeeeeerrrrttttyyy,3,hey,her,get,1,1
+,request,rewwqweertyyujiuyttreessssddfttt,7,request,requests,request request,1,1
+,what,wweddfffgghgggffddssaaasssdrrrtt,4,what,whats,,1,1
+,you,yyyyyuuuuiiiiiooooooooiiiiiiuuuu,3,you,yu,yo,1,1
+,tomorrow,tyioookkmmmmkkoouytrtrtuioiuyrew,8,tomorrow,tomorrows,tomorrow tomorrow,1,1
+,worked,werttyuioiuytrrrtyujjuyttreedddx,6,worked,worried,sorted,1,1
+,is,iiiiiiuuuuuyyyyggggffffddddsssss,2,is,this,if,1,1
+,glad,gghhjjkkllkkjjhhggffddssaaazzzdd,4,glad,glass,,1,1
+,morning,mmkooiijnnnnhgtrrghnmkkiiijnnnbg,7,morning,mining,monitoring,1,1
+,fox,fggghhjuiiiooooiiiuuuhhggggccxxx,3,fox,good,cox,1,1
+,call,ccccxxssaaassddfgghhjjkklllllkll,4,call,cal,calm,1,1
+,waiting,wwaaazzxfgguuiuyttyuiiijjjnnnbvg,7,waiting,waitings,wait,1,1
+,this,tttyyhhhhhnjjjjjiiiuuuhgggffddss,4,this,thiss,thus,1,1
+,are,aaaasssssdddddddddrrrrrrreeeeeee,3,are,address,,1,1
+,expensive,eedxxvbjooiyrefhnbczsfyiijhbvfde,9,expensive,inexpensive,extensive,1,1
+,plane,ppplllmnbvcxzzaazzxcvbnnnbgffdee,5,plane,plan,plant,1,1
+,mom,mmmmmkkkkkkoooooooooookkkkkkmmmm,3,mom,moon,,1,1
+,catch,ccxxzsaaassdrrttttgfffcccccvvvhh,5,catch,catch catch,catch watch,1,1
+,available,aaxcczasfguiopkhgdaazxvbnllkutee,9,available,applicable,acceptable,1,1
+,thanks,ttyhhhgcfdsaasxccvbnnnmkjjhgfdss,6,thanks,thankss,thanks thanks,1,1
+,hey,hhhhhgggfffdddsswwwweeerdfffttty,3,hey,her,harry,1,1
+,request,reewqqweddfggyuyytrreewssssddrrt,7,request,requests,request request,1,1
+,what,wwsddffggghhhggfddssaaaassdddrtt,4,what,whats,watt,1,1
+,you,yyyyuuuuuiiiiioooooooiiiiiuuuuuu,3,you,yu,thou,1,1
+,tomorrow,tyuiokkmmmmkkoiuytrrrtuioiuytrew,8,tomorrow,tomorrows,tomorrow tomorrow,1,1
+,worked,wertyhuioiiuytrrgghjkkjhggreessd,6,worked,works,worlds,1,1
+,is,iiiuuuuuyyyygggffffddddddssssssa,2,is,usa,isa,1,1
+,glad,vhhjjkklllllkkjhhggffddssaaaassd,4,class,glad,glass,0,1
+,morning,mmmkkoouytrfggbbnnnjjiiijjnnnbgg,7,morning,mornings,morninging,1,1
+,fox,ffgghhhjjjkooooikjjjhhhvvvcccxxx,3,fox,cox,good,1,1
+,call,ccxxxzzzzaaaassddffgghhjjkklllll,4,call,cal,calm,1,1
+,waiting,waaaasdfghuiiuyttyuiikjjnnnnbbgg,7,waiting,wait,sitting,1,1
+,this,tggggghbbbbhhjjjiiiuuyytfffddsss,4,this,thiss,thus,1,1
+,are,aaaaaaaaassssssseeeerrrrrrrreeee,3,are,ware,aware,1,1
+,expensive,edxxcvhkpiytefgbnbcssfhijhbvcfde,9,expensive,expensivesmart,expensivescars,1,1
+,plane,pllllkjhgfdssaasxxcvbnnnbhgffdee,5,plane,planes,,1,1
+,mom,mmmmmmkkkkkkoooooooookkkkkmmmmmm,3,mom,atom,mon,1,1
+,catch,cccxxzzaaaasddrtttgfffcccccvvvhh,5,catch,catch catch,catch watch,1,1
+,available,azxvcxzasfhiilljhfsasxvbnmlljyre,9,available,availables,availablee,1,1
+,thanks,ttgghhgfdszaasxccvbnnmmkjjhgfdss,6,thanks,thankss,thanks please,1,1
+,hey,hhhhgggffffddddeeeeerrrrttttyyyy,3,hey,her,kerry,1,1
+,request,reewqqwwerttyuuyytreeesssssddftt,7,request,requests,request request,1,1
+,what,wwwsddfgghjhggffdssaaaaasddrttyy,4,what,whats,jay,1,1
+,you,yyyuuuuuiiiioooooooooiiiiuuuuuyy,3,you,your,toy,1,1
+,tomorrow,tyioolkmmmkkoiutrrtyyttyiooiytew,8,tomorrow,tomorrows,tomorrow tomorrow,1,1
+,worked,wertyuiiiuytrrfghjkkjjhgfreeeddx,6,worked,world,workeds,1,1
+,is,iiuuuuhhhgggggfcccxxxxzsssssdddf,2,is,icq,if,1,1
+,glad,gghhjjkklllkkjjhhggffddsaaaassdd,4,glad,glass,,1,1
+,morning,mmkkoooiuyrrtghnnnjjiiijjnnnnbvv,7,morning,mornings,morninging,1,1
+,fox,ffggghhuuiiiooookkjjjhhgvvcccxxx,3,fox,cox,doc,1,1
+,call,cxxxzzaaaaassdffgghhjjklllllllll,4,call,cal,calm,1,1
+,waiting,wwaaazddfghjiuytrtyuiijjnnnnbbgg,7,waiting,wishing,waitings,1,1
+,this,ttggghhhnjjjjjiiiiuuyytttrdddssa,4,this,theta,tits,1,1
+,are,aaaaaaassssssddddrrrrttrrrreeeew,3,are,ate,ware,1,1
+,expensive,eddxcvbkopiytedgjnbcsdgujhvccdew,9,expensive,inexpensive,expensivee,1,1
+,plane,pplllkjhggfdsaaazxcvbbnnbggfdeee,5,plane,plan,,1,1
+,mom,mmmmkkkkkooooooooooolkkkkmmmmmmm,3,mom,atom,moon,1,1
+,catch,cxxzsaaaseerttyttfffcxxxxcvvbbjj,5,catch,watch,cat,1,1
+,available,asxvvxsasfhjklkjgdsazxvnnmlliyte,9,available,availables,able,1,1
+,thanks,tgghhgfdsaaazxcvbbnmmkkkjhggfdsa,6,thanks,thankss,thanksa,1,1
+,hey,hhhhgggggffffdreeeeeeeerrrttttyy,3,hey,her,they,1,1
+,request,rewwaaaaqqwsdfgyuyttreessassdrtt,7,request,requests,requestt,1,1
+,have,hhgffdssaaaaazzxccvvvvccffddeeee,4,have,had,has,1,1
+,the,rtttttygghhhhhhggggffffddddeeeee,3,the,thee,he,1,1
+,sensitive,ssrrfgbbnbvcxsfghiuttyikjbvvcdde,9,sensitive,sensitive and,sensitiveness,1,1
+,happen,hgfdsaasdghjkoppoiytrewddfgbnmmn,6,happen,happen when,happen in,1,1
+,ink,iiiikjjjjjjnnnnnnnnnnnmmmmmmkkll,3,ink,im,i,1,1
+,agreed,aaassddffggggfffrrreeeeeeedddddx,6,agreed,aged,agrees,1,1
+,possible,poiugfdsasfghuiikjnbbnmllliuytre,8,possible,visible,invisible,1,1
+,mad,mmmmmnnnbbbvggfffdddsssaaaaassdd,3,mad,mas,mass,1,1
+,would,weerttyuuiioiiuuuiklllkkjjhggfdd,5,would,should,could,1,1
+,feeling,fddsweerfghjkllloiuijjjnnnnnbbgg,7,feeling,relating,defining,1,1
+,with,wweerrttyyyuuiiuuuyytttttgghhhjj,4,with,smith,withn,1,1
+,can,ccccccxxxxxxxxxzzzzssssaaaaaaaaa,3,ca,cs,cz,0,0
+,problem,aaaaassssdddddfcccccvvvvbbbbbnnn,7,an,am,can,0,0
+,plenty,ppllmnhgfdsaaseeddcvvbnnbbggttyu,6,plenty,planty,plant,1,1
+,sad,ssssssssssaaaaaaaaaaaaaaaaaaaaaa,3,sa,a,na,0,0
+,asking,aaaaaaaaaaaaaaassssssssddddddddd,6,a,as,add,0,0
+,holiday,hjjkollllllkiiiiuygffdsaaasdrtyu,7,holiday,holidayary,holidays,1,1
+,good,ghhhhjjjkiooooookjjjhhhggfffddds,4,good,gods,goods,1,1
+,to,ttttttyyyyyyuuuuuuuiiiiiiooooooo,2,to,too,rip,1,1
+,concern,cvvhjjkokknnnbvccdddeerrfggbbnnm,7,concern,concernn,concerns,1,1
+,that,tttgghhhjhhgggffddssaaaassddfffg,4,that,the,thats,1,1
+,get,ggggggfffffrrrreeeeeeeerrrrttttt,3,get,her,gets,1,1
+,definitely,dddddeeeeerddfffgghhjjiokkkkjnnn,10,devon,decision,dem,0,0
+,forget,nnbvvcxdsaaawerrttrewerfgghjkkll,6,metal,marvel,mark,0,0
+,we,lllllllllkkkkkkkjjjuuuuuuuyyyyyy,2,silly,lonely,ky,0,0
+,silly,assddffgyyuuiiklllllllkkjjhyyttt,5,adult,assault,silly,0,1
+,anything,aazxcvbnnnjhhyttghbjjjikjnnnbbgg,8,anything,everything,any,1,1
+,flu,ffggghhhjjjkklllllllllkkkjjjuuuu,3,flu,fly,silly,1,1
+,better,bbbbvvggffffreeeeerrtttttrreeerr,6,better,converter,beta,1,1
+,yesterday,ytrreessssddrtrerrfffxssaasdrtty,9,yesterday,astronomy,registrar,1,1
+,what,weedfffggggffddzzzzaassdddftttyy,4,what,whats,jay,1,1
+,you,yyuuuuiiiiioooooopoooooiiiiiuuuu,3,you,your,,1,1
+,tomorrow,tyuoppllmmmlloiuttrrtyuiooiytrss,8,tomorrow,tomorrows,tommy,1,1
+,worked,wsdfgjkooiuytrfghjklkjhgreessxcc,6,worked,world,works,1,1
+,is,iiiiuuuuyyyytttffffdddddsssszzzs,2,is,its,this,1,1
+,glad,vghhjjkklllkkjjhhggffddssazzzsdd,4,glad,glass,class,1,1
+,morning,mmkkoooiuytrfghbnmmkkiiiiijjjnbg,7,morning,mornings,,1,1
+,fox,cfggghuuuiiooooiiiuuhhhgggvcccxx,3,fox,cox,good,1,1
+,call,xxxxzzzzzzzzxxxccvvvbbnnnmmkllll,4,call,xl,xbox,1,1
+,waiting,waazzzxcghjiiuytyuiookknnnnbbgdf,7,waiting,waitings,waits,1,1
+,this,ttggghhhjjjjjkiiiiuuuyyggfffddss,4,this,tits,thou,1,1
+,are,aaaasssssddddrrrrrrttrrrreeeeeee,3,are,ate,,1,1
+,expensive,eddxcvjkpoiyrfgbnbczfguiijhvvcfd,9,expensive,expensives,expensiveand,1,1
+,plane,pplkkjhggfdssazzxccvbbnnbbggffre,5,plane,lane,planes,1,1
+,mom,mmmmmmmllllloooooookkkkkkmmmmmmm,3,mom,mon,moor,1,1
+,catch,vccxzzzzsdddrttyyttggfcccccvvbbj,5,catch,watch,match,1,1
+,available,azxvvxzzdghiikljhfdzxcbbvbmkjgfe,9,available,availablewalter,available and available,1,1
+,thanks,ttghhggfdszzzxccvbbnnjkkjhggfdds,6,thanks,thankss,thanksa,1,1
+,hey,hhgggggffffdddddddddrrrttttyyyyy,3,hey,they,get,1,1
+,request,reewaasddftyyuyytrreessszzddfftt,7,request,requests,request request,1,1
+,have,hggffddssaazzzzxxcccvvvvvcffdddd,4,have,has,had,1,1
+,the,ttgggggghhhhhggggggffffffdddeeee,3,the,thee,he,1,1
+,sensitive,sseefgbnnbvdzdghiuytyuijjbbvccdd,9,sensitive,sensitiveaward,sensitiveed,1,1
+,happen,hgfdssasdffghjkooiiuggfdddfcvbbn,6,happen,happened,happens,1,1
+,ink,ijjjjjjjnnnnnnnnnnmmmmmmmkkkkkkl,3,ink,think,im,1,1
+,agreed,aasssddfffggggfffdrrreeeeddddddd,6,agreed,aged,agrees,1,1
+,possible,poiugfdsdfgyuioijhbvvbnmmlkjhfde,8,possible,passive,possibly,1,1
+,what,weeddddfcvvbbhhgvccxzzzaassddftt,4,what,webcast,whats,1,1
+,you,yyyyuuuuuuiiiiiioooooooiiiiiiuuu,3,you,yu,yo,1,1
+,tomorrow,wwwwwwwwwwwweeeeeeeeeeeeeeeeeeee,8,we,wee,e,0,0
+,worked,wedsazzxdfgyhjjbvcxcvbnnkmlloouy,6,easily,walt,walter,0,0
+,is,iiiuuuuuhhhhggggggfffffdddddssss,2,is,if,ic,1,1
+,glad,ghhhjjkklllkkkjjhbbvvccxdssaassd,4,glad,glass,glasgow,1,1
+,morning,mmmkkoiutrtyuhjnnnjjiiiijjnnnbbg,7,morning,mornings,morninging,1,1
+,fox,ffggghhjjjiiooiiijhhhhgggvcccxxx,3,fox,cox,fix,1,1
+,call,cxxxzzzzaaasssddffggghhjjkkkllll,4,call,cal,calm,1,1
+,waiting,wwaaasdfgghuiuytrtyuijjjnnnnbbvg,7,waiting,wait,waitings,1,1
+,this,ttyygghhbbnjjjjjiiiuuyyygffdddss,4,this,thiss,thus,1,1
+,are,aaaaaaasssssdddrrrrrrrrrrrreeeee,3,are,ware,,1,1
+,expensive,edxxcvjkpiydeefhnnbcdsfuijhvcfde,9,expensive,expensive and expensive,expensivee,1,1
+,plane,ppllllkjjhggffdssaaaazzxxccvvbnn,5,plan,in,lan,0,0
+,mom,mmmmmkkkkkkooooooooookkkkkmmmmmm,3,mom,atom,moon,1,1
+,catch,cxxzzaaassddrttttggffccccccvvbhh,5,catch,catch catch,catch watch,1,1
+,available,azcvvcsadfhiilljhfsazxcbnmlkjgre,9,available,availables,availablee,1,1
+,thanks,ttghhhgfdsaazzxcvbnnmmklkjhgfdss,6,thanks,thankss,thanks please,1,1
+,hey,hhhgggggfftrrrreeeerrrrttttyyyyu,3,hey,they,her,1,1
+,request,rreewqqwweertrreeessssssdddffttt,7,request,requests,request request,1,1
+,have,hhgffddssaazzzxxccvvvvvvcfffdree,4,have,gave,had,1,1
+,the,tttgggghhhhhhhhggggffffddddeeeee,3,the,thee,thei,1,1
+,sensitive,sserffvbnnbvdsdfhiiytuiuhvvvcfde,9,sensitive,sensitive and,sensitives,1,1
+,happen,hgfdsazxcvbjkloooopiuytrertghbnn,6,happen,halloween,hamburg,1,1
+,ink,iiiijjjjjjjnnnnnnnnnnmmmmmmkkkkl,3,ink,think,im,1,1
+,agreed,aassddffggggftrrreeeeeeeedddddxx,6,agreed,agrees,aged,1,1
+,possible,poihgfdsdssdghuiijjbbbbnmlkjhgre,8,possible,visible,particle,1,1

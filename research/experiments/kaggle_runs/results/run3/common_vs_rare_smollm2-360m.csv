@@ -1,0 +1,7 @@
+run,test_set,group,count,top1_pct,top3_pct
+smollm2-360m,hws_test,len2_3_common,4708,87.94,94.05
+smollm2-360m,hws_test,len2_3_rare,586,59.04,78.67
+smollm2-360m,real_user,len2_3_common,130,86.15,91.54
+smollm2-360m,real_user,len2_3_rare,0,,
+smollm2-360m,fake_test,len2_3_common,694,51.44,70.46
+smollm2-360m,fake_test,len2_3_rare,1442,35.44,58.95

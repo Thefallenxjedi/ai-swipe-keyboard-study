@@ -1,0 +1,7 @@
+run,test_set,group,count,top1_pct,top3_pct
+flan-t5-small,hws_test,len2_3_common,4708,87.91,94.37
+flan-t5-small,hws_test,len2_3_rare,586,52.05,66.55
+flan-t5-small,real_user,len2_3_common,130,87.69,93.08
+flan-t5-small,real_user,len2_3_rare,0,,
+flan-t5-small,fake_test,len2_3_common,694,50.86,72.48
+flan-t5-small,fake_test,len2_3_rare,1442,34.26,54.09
