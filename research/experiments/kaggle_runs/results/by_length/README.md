@@ -2,6 +2,8 @@
 
 Top-1 and top-3 (%) for each AI model, by word length, on the three test sets. Built from `per_length_<model>_<test>.csv` by `make_length_tables.py`. Length 1 is left out.
 
+The classic (run0) summary CSV has only short/medium/long group scores, not a full per-length breakdown, so **shape-prior is not in these tables**.
+
 Rows with **fewer than 20 words** are marked with † — those percentages jump around a lot and are less reliable.
 
 Combined CSVs: `length_real_user.csv`, `length_hws_test.csv`, `length_fake_test.csv`.

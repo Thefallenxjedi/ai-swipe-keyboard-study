@@ -44,14 +44,15 @@ TEST_LABELS = {
 
 
 def classic_has_per_length() -> bool:
+    """True only if run0 has real per-length columns (length 2, 3, …), not group scores."""
     path = RESULTS / "run0" / "run0_classic_results_all.csv"
     if not path.exists():
         return False
     with open(path, newline="", encoding="utf-8") as f:
         cols = next(csv.reader(f))
-    # true per-length columns would look like length_2_top1_pct, etc.
-    return any(re.match(r"^(len(gth)?_?)?\d+.*top[13]", c) for c in cols) or any(
-        c.startswith("per_length") for c in cols
+    # Accept length_2_top1_pct / word_length_2_top1 — not len2_3_common_* group fields.
+    return any(re.match(r"^(word_)?length_?\d+(_top[13]|_t[13])", c) for c in cols) or (
+        "word_length" in cols and any("top1" in c for c in cols if "length" in c)
     )
 
 
